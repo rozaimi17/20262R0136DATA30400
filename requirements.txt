@@ -1,0 +1,12 @@
+# Module 0 (data exploration) and Module 1 (BM25)
+numpy
+scipy
+pandas
+matplotlib
+scikit-learn
+tqdm
+jupyter
+# Modules 2+ (dense retrieval, fine-tuning, reranking)
+torch
+transformers
+sentence-transformers
