@@ -34,14 +34,13 @@ Run the notebooks in order (Kernel → Restart & Run All), or use `run_all.sh`. 
 | `notebooks/05_self_training.ipynb` | 5 | Self-training, ablations, one-to-one assignment; challenger rebuild (Part E) and fusion with it (Part F) |
 | `notebooks/06_final_pipeline.ipynb` | 6 | Final system choice, `2024320312_final.csv`, results table, case studies |
 
-Helper notebooks, loaded by the main notebooks with `%run` (the project has no `.py` files):
+Helper modules, imported by the notebooks (same role as `ir_utils.py` / `utils.py` in the assignments):
 
 | File | Contents |
 |---|---|
-| `notebooks/project_utils.ipynb` | Paths, seeding, loading, text cleaning and stemming, dev / LTR splits, exclusion rule, Recall@k, rank fusion, saving, submission writer |
-| `notebooks/dense_utils.ipynb` | Transformer bi-encoder utilities (used only by the optional multi-task experiment in notebook 03) |
-| `notebooks/rank_utils.ipynb` | Pair features for reranking, PyTorch ranker with point-/pair-/list-wise losses, review-spread features (experiment) |
-| `notebooks/challenger/engine/*.ipynb` | The challenger's implementation (indexes, encoder, retrieval, evidence features, ranker), imported as modules through `notebook_loader.ipynb`. Built with Codex (AI coding assistant) as a comparison system |
+| `notebooks/project_utils.py` | Paths, seeding, loading, text cleaning and stemming, dev / LTR splits, exclusion rule, Recall@k, rank fusion, saving, submission writer |
+| `notebooks/rank_utils.py` | Pair features for reranking (incl. the field BM25 scorer), PyTorch ranker with point-/pair-/list-wise losses, review-spread features (experiment) |
+| `notebooks/challenger/engine/*.py` | The challenger's implementation (stemmed indexes, word encoder, retrieval, evidence features, ranker), used by notebooks 02 and 05. Built with Codex (AI coding assistant) as a comparison system |
 
 ## Reproduce the final submission
 
