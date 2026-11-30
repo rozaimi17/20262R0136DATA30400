@@ -229,6 +229,11 @@ data/
 outputs/*
 !outputs/.gitkeep
 !outputs/results_table.csv
+!outputs/framework.png
+!outputs/results_table.png
+!outputs/figures/
+outputs/figures/*
+!outputs/figures/06_final_pipeline_01_1.png
 *.pt
 *.npy
 *.npz

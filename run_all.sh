@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Reproduce the final Kaggle submission (submissions/2024320312_final.csv) from data/ in one command:
 #     pip install -r requirements.txt && bash run_all.sh
-# Executes the sectioned Python pipeline stages in order.
-# Stops at the first failing stage. Stage 06 writes the selected standalone ranking.
+# Executes the notebooks top to bottom in order and saves their outputs.
+# Stops at the first failing cell. Notebook 06 writes the selected final ranking.
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")" && pwd)"
 PY="${PYTHON:-python3}"
@@ -17,8 +17,9 @@ cd "$ROOT/notebooks"
 START=$(date +%s)
 for stage in 00_data_exploration 01_bm25 02_dense_retrieval 03_category 04_rerank_ltr 05_self_training 06_final_pipeline; do
     T0=$(date +%s)
-    echo "=== $(date '+%H:%M:%S') running ${stage}.py"
-    "$PY" -u "${stage}.py"
+    echo "=== $(date '+%H:%M:%S') running ${stage}.ipynb"
+    "$PY" -m jupyter nbconvert --to notebook --execute --inplace \
+        --ExecutePreprocessor.timeout=-1 --ExecutePreprocessor.kernel_name=python3 "${stage}.ipynb"
     echo "    done in $(( ($(date +%s) - T0) / 60 )) min"
 done
 

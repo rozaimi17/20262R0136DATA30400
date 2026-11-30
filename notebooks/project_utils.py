@@ -1,6 +1,6 @@
-"""Shared helpers for the project pipeline scripts (same role as `ir_utils.py` / `utils.py` in the assignments).
+"""Shared helpers for the project notebooks (same role as `ir_utils.py` / `utils.py` in the assignments).
 
-Usage inside a script in notebooks/:
+Usage inside a notebook in notebooks/:
     from project_utils import *
 
 Sources: P1a `load_json` · P4a `recall_at_k_single_E`, `evaluate_run` · P1d/P2c submission cells.
@@ -225,13 +225,21 @@ def write_submission(test, ranked, name):
 
 
 def display(value):
-    """Print a section result in the standalone pipeline scripts."""
+    """Use rich notebook output when available, with a terminal fallback."""
     if value is not None:
+        try:
+            from IPython import get_ipython
+            if get_ipython() is not None:
+                from IPython.display import display as rich_display
+                rich_display(value)
+                return
+        except ImportError:
+            pass
         print(value)
 
 
 def show_plot(name):
-    """Save open diagnostic figures so script execution can continue."""
+    """Save diagnostic figures and also display them in a notebook kernel."""
     import matplotlib.pyplot as plt
 
     directory = OUTPUTS / "figures"
@@ -240,4 +248,11 @@ def show_plot(name):
         path = directory / f"{name}_{index}.png"
         plt.figure(number).savefig(path, dpi=160, bbox_inches="tight")
         print(f"Saved figure: {path}")
+        try:
+            from IPython import get_ipython
+            if get_ipython() is not None:
+                from IPython.display import display as rich_display
+                rich_display(plt.figure(number))
+        except ImportError:
+            pass
     plt.close("all")

@@ -604,3 +604,52 @@ table attached 0.72303 only to that evaluated file. Retained 2e-5 intermediate
 CSV scores are kept as historical results rather than assigned to the new
 3e-5 model rankings. README, result tables and experimental score metadata
 were updated.
+
+
+## Restore explained Jupyter notebooks
+
+At the user's request, the seven primary stage scripts were converted back
+to `notebooks/00_data_exploration.ipynb` through `06_final_pipeline.ipynb`.
+Their section notes were restored as Markdown cells. Stage overviews and
+code-cell explanations describe the inputs, outputs, five-review encoding,
+training objectives, selected settings, diagnostic comparisons and score
+provenance. The warm-up notebook explicitly distinguishes labeled-only
+warm-up from the historical pseudo-labeling experiments and explains the
+75/25 standardized score blend and competition adjustment.
+
+The selected configuration is unchanged: initial Contriever learning rate
+3e-5 for one epoch, one labeled warm-up epoch at 1e-5, and 75% lexical / 25%
+warm-up scoring. The existing cross-encoder reference retains two epochs.
+Shared helper modules remain Python files. Their display helpers now render
+tables and plots inline in a notebook, while continuing to save plot files.
+Notebook setup supports kernels launched in the project root or notebooks/.
+`run_all.sh` executes the notebooks with nbconvert and stops at the first
+failing cell; the required Jupyter dependencies were restored.
+
+All seven notebooks passed schema validation and code-AST equivalence checks
+against the selected scripts. Only notebook import/path setup and presentation
+were adapted. Runtime checks in temporary isolated copies executed notebooks
+00 and 06, verified inline HTML tables and PNG figures, and reproduced the
+evaluated final CSV exactly: SHA-256
+`910fffc158a346302ed11aea89e7cf604fdec261ec0bbb7c681d6dcc8885487e`,
+dev Recall@10 0.7020 and recorded Kaggle public Recall@10 0.72303.
+Launcher order and stop-on-error behavior were checked with an execution
+stub. No model training was repeated; existing submission files and hashes
+were unchanged. The primary notebooks are saved with empty execution outputs.
+Conversion and validation records are stored locally under
+`outputs/experiments/notebook_restore/`.
+
+
+## Refresh current-result figures
+
+Notebook 06 now generates the results chart and `outputs/results_table.png`
+from the selected run's eight reported stages. Valid historical comparisons
+remain in `outputs/results_table.csv` rather than crowding the current-run
+images. The framework labels explicitly identify BM25 + Contriever candidate
+retrieval and the 75% lexical / 25% supervised warm-up score blend. Its public
+score title is shown only when the final CSV matches the evaluated file.
+
+The current results table image, chart and framework were regenerated from
+the saved selected artifacts and visually inspected. Every existing submission
+file retained its hash, including the final evaluated 0.72303 CSV. No model
+training or prediction-method changes were made.

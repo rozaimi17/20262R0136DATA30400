@@ -37,25 +37,34 @@ data/
 └── category_taxonomy.txt
 ```
 
-## Pipeline scripts
+## Pipeline notebooks
 
-Run the Python scripts in order, or use `bash run_all.sh`. All random seeds are fixed to 42.
-Each file uses `# %%` sections for code and `# %% [markdown]` sections for explanations.
-Run individual stages with commands such as `python3 notebooks/02_dense_retrieval.py`.
-Tables print in the terminal and diagnostic plots are saved under `outputs/figures/`.
-The final framework figure is also saved as `outputs/framework.png`.
+Open the notebooks in JupyterLab or VS Code and run **00 through 06** in order,
+using **Restart Kernel and Run All** for each notebook. Alternatively, execute
+the full sequence with `bash run_all.sh`. All random seeds remain fixed to 42.
+Each notebook includes an overview, input/output descriptions and explanations
+before code cells. Tables and plots display inline; plots are also saved under
+`outputs/figures/`, with the final framework figure at `outputs/framework.png`.
+Notebook 06 also saves a current-run results table image at `outputs/results_table.png`.
+The displayed results images show the selected pipeline stages; the CSV retains
+the valid historical comparisons separately.
+Published figures: [results table](outputs/results_table.png),
+[pipeline framework](outputs/framework.png), and
+[validation chart](outputs/figures/06_final_pipeline_01_1.png).
+Kernels can start in the project root or its `notebooks/` directory.
+The notebooks are stored with empty outputs; running them generates local results.
 
-| Script | Module | Purpose |
+| Notebook | Module | Purpose |
 |---|---|---|
-| `notebooks/00_data_exploration.py` | 0 | Data exploration, dev split, Recall@10, random baseline |
-| `notebooks/01_bm25.py` | 1 | BM25 retrieval, query formulation, tuning, candidate lists |
-| `notebooks/02_dense_retrieval.py` | 2 | Zero-shot and fine-tuned dense retrieval (Contriever + InfoNCE), BM25 + dense hybrid |
-| `notebooks/03_category.py` | 3 | Category classifiers (label embeddings + label GCN), category-match score |
-| `notebooks/04_rerank_ltr.py` | 4 | Learning-to-rank reranker, fine-tuned cross-encoder |
-| `notebooks/05_self_training.py` | 5 | Supervised warm-up, ablations, lexical evidence and cross-query reranking |
-| `notebooks/06_final_pipeline.py` | 6 | Final system choice, `2024320312_final.csv`, results table, case studies |
+| `notebooks/00_data_exploration.ipynb` | 0 | Data exploration, dev split, Recall@10, random baseline |
+| `notebooks/01_bm25.ipynb` | 1 | BM25 retrieval, query formulation, tuning, candidate lists |
+| `notebooks/02_dense_retrieval.ipynb` | 2 | Zero-shot and fine-tuned dense retrieval (Contriever + InfoNCE), BM25 + dense hybrid |
+| `notebooks/03_category.ipynb` | 3 | Category classifiers (label embeddings + label GCN), category-match score |
+| `notebooks/04_rerank_ltr.ipynb` | 4 | Learning-to-rank reranker, fine-tuned cross-encoder |
+| `notebooks/05_self_training.ipynb` | 5 | Supervised warm-up, ablations, lexical evidence and cross-query reranking |
+| `notebooks/06_final_pipeline.ipynb` | 6 | Final system choice, `2024320312_final.csv`, results table, case studies |
 
-Helper modules, imported by the pipeline scripts (same role as `ir_utils.py` / `utils.py` in the assignments):
+Shared Python helper modules, imported by the notebooks (same role as `ir_utils.py` / `utils.py` in the assignments):
 
 | File | Contents |
 |---|---|
@@ -71,7 +80,7 @@ pip install -r requirements.txt
 bash run_all.sh
 ```
 
-`run_all.sh` executes Python stages 00–06 in order and writes `submissions/2024320312_final.csv`.
+`run_all.sh` executes notebooks 00–06 in order with Jupyter nbconvert, saves their executed outputs in place, and writes `submissions/2024320312_final.csv`. The launcher stops at the first failing cell.
 Stage 02 fine-tunes Contriever for one epoch at learning rate 3e-5. Retrieval, category and ranker selections are held at the settings of the evaluated run. Stage 05 applies one additional supervised encoder epoch on 4,000 labeled part-A anchors at constant AdamW learning rate 1e-5, then retrains the ranker on part B. It combines 25% standardized warm-up scores with 75% standardized lexical evidence scores and applies fixed competition reranking (width 200, strength 1.5, 14 iterations). Stage 06 writes that selected ranking.
 The evaluated full 3e-5 rerun completed in about 2 h 32 min on an Apple M4 Pro (24 GB), including its lexical-only comparison.
 GPU (MPS) training is not bit-deterministic: steps without training reproduce exactly, and a full rebuild
@@ -85,9 +94,9 @@ Kaggle prediction files are written to `submissions/`; intermediate results to `
 | Path | Purpose |
 |---|---|
 | `data/` | Provided dataset (not tracked) |
-| `notebooks/` | One sectioned Python script per module, plus shared Python helpers |
-| `outputs/` | Generated intermediate files (not tracked) |
+| `notebooks/` | One explained notebook per module, plus shared Python helpers |
+| `outputs/` | Generated intermediate files (ignored), plus the published results table and selected figures |
 | `submissions/` | Kaggle CSVs (not tracked) |
 | `experiments.md` | Experiment log, used for the report's results table |
-| `run_all.sh` | Runs all Python stages in order |
+| `run_all.sh` | Executes all notebooks in order |
 | `requirements.txt` | Python dependencies |
