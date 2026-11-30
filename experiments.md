@@ -653,3 +653,18 @@ The current results table image, chart and framework were regenerated from
 the saved selected artifacts and visually inspected. Every existing submission
 file retained its hash, including the final evaluated 0.72303 CSV. No model
 training or prediction-method changes were made.
+
+
+## Publish the selected A/B experiment record
+
+The current experiment is recorded in `results/selected_experiment.json`,
+including the fixed training/retrieval settings, both local A/B results and
+the evaluated submission hashes. Variant A remains selected at dev 0.7020
+and Kaggle public 0.72303; Variant B remains dev 0.7000 with its public score
+pending. Notebook 06 reads the selected variant's public score and file hash
+from this record and still verifies them against the generated CSV.
+
+A stale local results CSV was regenerated from the selected saved artifacts.
+The published results table and clean current-run figures now agree with the
+selected experiment record. Existing submission hashes were verified again;
+the evaluated final CSV and all prediction-method settings are unchanged.

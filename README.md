@@ -6,6 +6,15 @@ Evaluation metric: Recall@10 on Kaggle.
 
 The selected Variant A scored **0.72303** on the Kaggle public leaderboard and **0.7020** on local validation. It uses initial Contriever learning rate **3e-5**, one additional supervised warm-up epoch at **1e-5**, and **75% lexical / 25% warm-up** score weighting before competition adjustment. This improves the previous selected public score of 0.71789 by 0.00514. Earlier standalone and self-training runs scored 0.71860 and 0.71537 respectively. See `experiments.md` for the recorded comparisons.
 
+The current experiment and evaluated file hash are recorded in
+[`results/selected_experiment.json`](results/selected_experiment.json).
+Notebook 06 reads this record when assigning the final submission's public score.
+
+| New 3e-5 experiment | Validation Recall@10 | Kaggle public Recall@10 |
+|---|---:|---:|
+| **A: 75% lexical / 25% warm-up — selected** | **0.7020** | **0.72303** |
+| B: lexical-only score | 0.7000 | Pending |
+
 ## Current evaluated submissions
 
 | Method | Fresh dev Recall@10 | Kaggle public Recall@10 |
