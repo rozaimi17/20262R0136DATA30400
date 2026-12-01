@@ -9,14 +9,14 @@
   "seed": 42,
   "initial_contriever": {
     "model": "facebook/contriever-msmarco",
-    "learning_rate": 0.00003,
+    "learning_rate": 3e-05,
     "epochs": 1,
     "batch_size": 16,
     "training_queries": 14000,
     "negative_selection": "Random incorrect product from BM25 top 10"
   },
   "supervised_warmup": {
-    "learning_rate": 0.00001,
+    "learning_rate": 1e-05,
     "epochs": 1,
     "labeled_anchors": 4000,
     "pseudo_labels_used": 0
@@ -43,18 +43,18 @@
       "name": "75% lexical / 25% supervised warm-up",
       "lexical_weight": 0.75,
       "warmup_weight": 0.25,
-      "validation_recall_at_10": 0.7020,
+      "validation_recall_at_10": 0.702,
       "validation_correct_queries": 1404,
       "kaggle_public_recall_at_10": 0.72303,
       "score_source": "Reported by the user for this evaluated submission",
-      "submission": "submissions/2024320312_final.csv",
+      "submission": "outputs/experiments/lr3e5_blend_full_rerun/submissions/2024320312_lr3e5_lexical75_warmup25.csv",
       "submission_sha256": "910fffc158a346302ed11aea89e7cf604fdec261ec0bbb7c681d6dcc8885487e"
     },
     "B": {
       "name": "100% lexical / 0% supervised warm-up score",
       "lexical_weight": 1.0,
       "warmup_weight": 0.0,
-      "validation_recall_at_10": 0.7000,
+      "validation_recall_at_10": 0.7,
       "validation_correct_queries": 1400,
       "kaggle_public_recall_at_10": null,
       "submission_sha256": "0180ca37260ab16068d71b5291c6b5ae7766f5aa3e7a7f35f2cc5ccd32aebc86"

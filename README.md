@@ -4,31 +4,38 @@ DATA304 Big Data Analysis (Fall 2026) final project: **Which Product Are These R
 Given five reviews of one product, return the 10 most likely product IDs from a 50,000-item catalog.
 Evaluation metric: Recall@10 on Kaggle.
 
-The selected Variant A scored **0.72303** on the Kaggle public leaderboard and **0.7020** on local validation. It uses initial Contriever learning rate **3e-5**, one additional supervised warm-up epoch at **1e-5**, and **75% lexical / 25% warm-up** score weighting before competition adjustment. This improves the previous selected public score of 0.71789 by 0.00514. Earlier standalone and self-training runs scored 0.71860 and 0.71537 respectively. See `experiments.md` for the recorded comparisons.
+> **Note for the TA:** A complete training rerun may produce different predictions and scores, even with the same pipeline settings and seed 42. See the [reproducibility note and observed rerun results](#reproducibility-note-for-the-ta) below.
 
-The current experiment and evaluated file hash are recorded in
+The previously evaluated selected Variant A scored **0.72303** on the Kaggle public leaderboard and **0.7020** on local validation. It uses initial Contriever learning rate **3e-5**, one additional supervised warm-up epoch at **1e-5**, and **75% lexical / 25% warm-up** score weighting before competition adjustment. This improves the previous selected public score of 0.71789 by 0.00514. Earlier standalone and self-training runs scored 0.71860 and 0.71537 respectively. See `experiments.md` for the recorded comparisons.
+
+The latest full rerun (2026-12-01) deleted 15 old submission CSVs and executed all seven local notebooks again. Its fresh final validation Recall@10 is **0.7055**; Kaggle public score: **0.72222 (reported by the user)**. The fresh readings and file hashes are recorded in [`results/latest_fresh_run.json`](results/latest_fresh_run.json). The selected model settings were unchanged.
+
+The previously evaluated experiment and its file hash are recorded in
 [`results/selected_experiment.json`](results/selected_experiment.json).
 Notebook 06 reads this record when assigning the final submission's public score.
 
-| New 3e-5 experiment | Validation Recall@10 | Kaggle public Recall@10 |
+| Earlier evaluated 3e-5 experiment | Validation Recall@10 | Kaggle public Recall@10 |
 |---|---:|---:|
 | **A: 75% lexical / 25% warm-up — selected** | **0.7020** | **0.72303** |
 | B: lexical-only score | 0.7000 | Pending |
 
-## Current evaluated submissions
+## Recorded evaluations and latest fresh run
 
-| Method | Fresh dev Recall@10 | Kaggle public Recall@10 |
+| Method | Dev Recall@10 | Kaggle public Recall@10 |
 |---|---:|---:|
 | Default BM25 | 0.4110 | 0.43247 |
 | Zero-shot dense retrieval | 0.4245 | 0.45049 |
 | Fine-tuned dense retrieval, previous 2e-5 submission | 0.4465 | 0.48343 |
 | Hybrid BM25 + dense, previous 2e-5 submission | 0.6030 | 0.62805 |
-| Fine-tuned dense retrieval, selected 3e-5 run | 0.4490 | Not submitted |
-| Hybrid BM25 + dense, selected 3e-5 run | 0.6070 | Not submitted |
+| Fine-tuned dense retrieval, earlier 3e-5 run | 0.4490 | Not submitted |
+| Hybrid BM25 + dense, earlier 3e-5 run | 0.6070 | Not submitted |
 | Previous 2e-5 warm-up + 75/25 lexical competition | 0.7025 | 0.71789 |
-| **Selected 3e-5 warm-up + 75/25 lexical competition** | **0.7020** | **0.72303** |
+| **Earlier evaluated 3e-5 warm-up + 75/25 lexical competition** | **0.7020** | **0.72303** |
+| Fresh fine-tuned Contriever, 3e-5 | 0.4550 | Not evaluated |
+| Fresh hybrid BM25 + dense | 0.6085 | Not evaluated |
+| **Fresh final, same selected configuration** | **0.7055** | **0.72222 (reported by the user)** |
 
-Public scores belong to their evaluated CSV hashes; intermediate 3e-5 models have no public scores yet. `submissions/2024320312_final.csv` is byte-identical to the evaluated Variant A file (SHA-256 `910fffc158a346302ed11aea89e7cf604fdec261ec0bbb7c681d6dcc8885487e`). Full comparisons are in `experiments.md` and `outputs/results_table.csv`.
+Public scores belong to the exact evaluated CSV hashes. The fresh `submissions/2024320312_final.csv` has SHA-256 `37ab2f8f668dd6b01546b4743acbc91d91d9d042aef0cb1f3fd2e3c2cffa7c48`. Fresh public score: **0.72222 (reported by the user)**. The earlier evaluated Variant A scored 0.72303; a different CSV cannot inherit that score. Full comparisons are in `experiments.md`, `results/latest_fresh_run.json` and `outputs/results_table.csv`.
 
 ## Setup
 
@@ -61,7 +68,7 @@ Published figures: [results table](outputs/results_table.png),
 [pipeline framework](outputs/framework.png), and
 [validation chart](outputs/figures/06_final_pipeline_01_1.png).
 Kernels can start in the project root or its `notebooks/` directory.
-The notebooks are stored with empty outputs; running them generates local results.
+The completed fresh rerun saved executed outputs directly in the local notebooks.
 
 | Notebook | Module | Purpose |
 |---|---|---|
@@ -92,11 +99,27 @@ bash run_all.sh
 `run_all.sh` executes notebooks 00–06 in order with Jupyter nbconvert, saves their executed outputs in place, and writes `submissions/2024320312_final.csv`. The launcher stops at the first failing cell.
 Stage 02 fine-tunes Contriever for one epoch at learning rate 3e-5. Retrieval, category and ranker selections are held at the settings of the evaluated run. Stage 05 applies one additional supervised encoder epoch on 4,000 labeled part-A anchors at constant AdamW learning rate 1e-5, then retrains the ranker on part B. It combines 25% standardized warm-up scores with 75% standardized lexical evidence scores and applies fixed competition reranking (width 200, strength 1.5, 14 iterations). Stage 06 writes that selected ranking.
 The evaluated full 3e-5 rerun completed in about 2 h 32 min on an Apple M4 Pro (24 GB), including its lexical-only comparison.
-GPU (MPS) training is not bit-deterministic: steps without training reproduce exactly, and a full rebuild
-can produce different rankings and scores (see `experiments.md`). The confirmed Kaggle scores belong to the submitted CSV hashes.
+Exact reproduction of the trained weights, prediction file and score has not been established for full retraining on MPS. The two completed runs below produced different rankings and scores. Confirmed Kaggle scores belong to the exact submitted CSV hashes.
 The models are downloaded from Hugging Face on first use: `facebook/contriever-msmarco` and `cross-encoder/ms-marco-MiniLM-L-6-v2`.
 
 Kaggle prediction files are written to `submissions/`; intermediate results to `outputs/`.
+
+## Reproducibility note for the TA
+
+`run_all.sh` retrains the models and generates a new submission. A full rerun may therefore produce a different result from a previously evaluated file, even when the dataset, pipeline configuration and random seed are unchanged. Our observed results are:
+
+| Run with the same selected configuration | Local Recall@10 | Kaggle public Recall@10 |
+|---|---:|---:|
+| Earlier evaluated run | 0.7020 | **0.72303** |
+| Full notebook rerun on 2026-12-01 | **0.7055** | 0.72222 |
+
+Both runs used the same dataset hashes, seed 42, one initial Contriever epoch at learning rate 3e-5, one supervised warm-up epoch at 1e-5 on 4,000 labeled anchors, the 75% lexical / 25% warm-up blend, and the same competition settings. All train/dev/test BM25 candidate lists matched. The retrained dense and warm-up model weights differed.
+
+Fixing random seeds controls sources of randomness, but does not by itself ensure that every numerical operation is deterministic. PyTorch documents additional controls for nondeterministic algorithms in its [reproducibility guidance](https://docs.pytorch.org/docs/2.15/notes/randomness.html). GPU numerical nondeterminism is a possible explanation for the observed training variation; we have not isolated a specific operation as its cause. These two runs document an observed limitation, not a guaranteed score range.
+
+Local validation and Kaggle public evaluation use different queries: the fresh run gained seven correct validation queries overall, while its public score decreased by 0.00081. Therefore, a local improvement does not guarantee a public-score improvement.
+
+For assessment, please distinguish the **previously evaluated best file (0.72303)** from the **fresh full-rerun file (0.72222)**. Their exact SHA-256 hashes and reported scores are recorded in [`results/selected_experiment.json`](results/selected_experiment.json) and [`results/latest_fresh_run.json`](results/latest_fresh_run.json). A newly generated CSV should be evaluated separately rather than assigned either earlier score automatically. Further evidence is in [`experiments.md`](experiments.md).
 
 ## Repository layout
 

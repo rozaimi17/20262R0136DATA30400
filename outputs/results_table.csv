@@ -3,9 +3,9 @@ Random (analytic),0.0,0.0003333333333333333,,—,,
 BM25 default,0.155,0.411,0.2391665876029606,2024320312_bm25_default.csv,,0.43247
 BM25 tuned,0.2075,0.502,0.30266472182041343,2024320312_bm25.csv,0.52412,
 Dense zero-shot,0.1575,0.4245,0.24707724298242909,2024320312_dense_zs.csv,0.45049,0.45049
-Dense fine-tuned,0.168,0.449,0.26391446315574457,2024320312_dense_ft.csv,,
-Hybrid BM25 + dense,0.27,0.607,0.3795528232610772,2024320312_hybrid.csv,,
-LTR reranker,0.2975,0.658,0.417193996635506,2024320312_ltr.csv,,
+Dense fine-tuned,0.1675,0.455,0.2644097302001277,2024320312_dense_ft.csv,,
+Hybrid BM25 + dense,0.273,0.6085,0.38260471692555054,2024320312_hybrid.csv,,
+LTR reranker,0.3375,0.6565,0.44110050479543916,2024320312_ltr.csv,,
 Baseline standalone + Sinkhorn (historical),,0.6705,,—,0.69281,
 Self-trained + Sinkhorn (historical),,0.6785,,—,0.693,
 Submitted lexical competition,,0.7005,,—,0.7186,
@@ -15,5 +15,5 @@ Previous selected 2e-5 75/25 blend,,0.7025,,—,0.71789,
 Fine-tuned dense 2e-5 (previous submission),,0.4465,,—,0.48343,
 Hybrid 2e-5 (previous submission),,0.603,,—,0.62805,
 LTR + CE (earlier evaluated submission),,0.656,,—,0.67922,
-Supervised warm-up,0.281,0.651,0.4033544936916984,—,,
-Final,0.3435,0.702,0.4614154203043986,2024320312_final.csv,,0.72303
+Supervised warm-up,0.322,0.6545,0.43092082308401497,—,,
+Final,0.3575,0.7055,0.4709625235235545,2024320312_final.csv,,0.72222

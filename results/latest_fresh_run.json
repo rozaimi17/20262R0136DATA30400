@@ -1,0 +1,182 @@
+{
+  "state": "complete",
+  "started_at": "2026-12-01T13:31:05.433967+09:00",
+  "completed_at": "2026-12-01T15:55:12.937839+09:00",
+  "elapsed_minutes": 144.12506481666668,
+  "final_method": "assign",
+  "local_final_metrics": {
+    "R@1": 0.3575,
+    "R@10": 0.7055,
+    "R@50": 0.8885,
+    "R@100": 0.936,
+    "R@200": 0.9495,
+    "MRR": 0.4709625235235545
+  },
+  "fresh_csvs": [
+    {
+      "file": "2024320312_bm25.csv",
+      "rows": 19858,
+      "sha256": "6b4eb3460e335ab47b2c073050aa449dcbffb0d0a07c3c0233e87748853e9a64",
+      "bytes": 1568893
+    },
+    {
+      "file": "2024320312_bm25_default.csv",
+      "rows": 19858,
+      "sha256": "9746640e1588bc6fcff763feed79a3ac6134b0ce9e9858e057289eee41f862ab",
+      "bytes": 1568893
+    },
+    {
+      "file": "2024320312_bm25_excl.csv",
+      "rows": 19858,
+      "sha256": "56daa4b08c4e8d2ef4cd809a17527ed7e60968188955e2462d2e8494da231333",
+      "bytes": 1568893
+    },
+    {
+      "file": "2024320312_dense_ft.csv",
+      "rows": 19858,
+      "sha256": "982d3682a3a67afe4bb5906263f61e413e9f2b679aef6bd3018e72a3c4b3c97c",
+      "bytes": 1568893
+    },
+    {
+      "file": "2024320312_dense_zs.csv",
+      "rows": 19858,
+      "sha256": "949b75b16ef2a6842ae5208184ed1fae63190e7ffac00d6bceaf397656fc5e4d",
+      "bytes": 1568893
+    },
+    {
+      "file": "2024320312_final.csv",
+      "rows": 19858,
+      "sha256": "37ab2f8f668dd6b01546b4743acbc91d91d9d042aef0cb1f3fd2e3c2cffa7c48",
+      "bytes": 1568893
+    },
+    {
+      "file": "2024320312_hybrid.csv",
+      "rows": 19858,
+      "sha256": "af3ad5cd84d1f11aae9b3917c82467724ef3d5a4def77fb5fe950b7a5b376e0b",
+      "bytes": 1568893
+    },
+    {
+      "file": "2024320312_ltr.csv",
+      "rows": 19858,
+      "sha256": "f6a6e0af6d5c66b942579fc5f0c0b50b0babc23822c1322c1f589e2a0738df76",
+      "bytes": 1568893
+    },
+    {
+      "file": "2024320312_warmup.csv",
+      "rows": 19858,
+      "sha256": "b2fd7446bf2b04a5bf7048266d055e6f3f8b0f92e7647ad29f312036d62ef56e",
+      "bytes": 1568893
+    }
+  ],
+  "identical_to_previous_evaluated_csv": false,
+  "previous_public_recall_at_10": 0.72303,
+  "fresh_csv_public_recall_at_10": 0.72222,
+  "all_seven_notebooks_executed": true,
+  "dataset_unchanged": true,
+  "notebook_code_unchanged": true,
+  "schema_version": 1,
+  "configuration": {
+    "schema_version": 1,
+    "experiment": "Initial Contriever LR 3e-5, supervised warm-up, lexical score blending",
+    "selected_variant": "A",
+    "metric": "Recall@10",
+    "validation_queries": 2000,
+    "test_queries": 19858,
+    "catalog_products": 50000,
+    "seed": 42,
+    "initial_contriever": {
+      "model": "facebook/contriever-msmarco",
+      "learning_rate": 3e-05,
+      "epochs": 1,
+      "batch_size": 16,
+      "training_queries": 14000,
+      "negative_selection": "Random incorrect product from BM25 top 10"
+    },
+    "supervised_warmup": {
+      "learning_rate": 1e-05,
+      "epochs": 1,
+      "labeled_anchors": 4000,
+      "pseudo_labels_used": 0
+    },
+    "candidate_retrieval": {
+      "bm25_k1": 4.0,
+      "bm25_b": 1.0,
+      "bm25_title_weight": 2,
+      "per_review_score_sum": true,
+      "exclude_training_products": false,
+      "bm25_weight": 0.5,
+      "dense_weight": 0.5,
+      "rrf_constant": 60,
+      "candidates": 200
+    },
+    "competition": {
+      "width": 200,
+      "strength": 1.5,
+      "iterations": 14
+    },
+    "comparison_control": "Both variants share the same trained models, candidate pools and scores; only lexical/warm-up score weights differ.",
+    "variants": {
+      "A": {
+        "name": "75% lexical / 25% supervised warm-up",
+        "lexical_weight": 0.75,
+        "warmup_weight": 0.25,
+        "validation_recall_at_10": 0.702,
+        "validation_correct_queries": 1404,
+        "kaggle_public_recall_at_10": 0.72303,
+        "score_source": "Reported by the user for this evaluated submission",
+        "submission": "outputs/experiments/lr3e5_blend_full_rerun/submissions/2024320312_lr3e5_lexical75_warmup25.csv",
+        "submission_sha256": "910fffc158a346302ed11aea89e7cf604fdec261ec0bbb7c681d6dcc8885487e"
+      },
+      "B": {
+        "name": "100% lexical / 0% supervised warm-up score",
+        "lexical_weight": 1.0,
+        "warmup_weight": 0.0,
+        "validation_recall_at_10": 0.7,
+        "validation_correct_queries": 1400,
+        "kaggle_public_recall_at_10": null,
+        "submission_sha256": "0180ca37260ab16068d71b5291c6b5ae7766f5aa3e7a7f35f2cc5ccd32aebc86"
+      }
+    }
+  },
+  "dataset_sha256": {
+    "catalog.json": "8862de3da0ad211eae04beff4dfeecabbc4ba68a346e014b63670bb9362f440d",
+    "train_gold.json": "8802f520f524f430ab796fc15ab14bb6acc6f6d0c414573faf5258798df4c80c",
+    "test_queries.json": "3f175c4a9517df20b15547b04f5ac556ccee56c51862d0ebc0705477429d87a8",
+    "category_taxonomy.txt": "aeb6d7ed977ca6dc7525460e7ba9a5187d1c74f2b6ad0e201bfcbf5cc9db872f"
+  },
+  "run_log": "outputs/runs/fresh_20261201_132329/run_all.log",
+  "notebook_execution": "Executed in place using the unchanged run_all.sh; only Markdown summaries refreshed afterward.",
+  "kaggle_score_source": "Reported by the user for the fresh full-rerun submission",
+  "kaggle_score_reported_at": "2026-12-01T17:33:24.652662+09:00",
+  "post_run_reporting_update": {
+    "notebook": "06_final_pipeline.ipynb",
+    "scope": "Result metadata and display only",
+    "training_or_prediction_code_changed": false,
+    "training_or_prediction_reexecuted": false
+  },
+  "reproducibility_note_for_ta": {
+    "summary": "Full retraining may produce different weights, predictions and scores with the same dataset, pipeline configuration and seed; exact numerical determinism has not been established.",
+    "seed": 42,
+    "dataset_hashes_matched": true,
+    "all_bm25_candidate_lists_matched": true,
+    "training_helper_hashes_matched": true,
+    "dense_and_warmup_weight_tensors_differed": true,
+    "specific_numerical_cause_isolated": false,
+    "observed_runs": [
+      {
+        "run": "Earlier evaluated run",
+        "local_recall_at_10": 0.702,
+        "kaggle_public_recall_at_10": 0.72303,
+        "submission_sha256": "910fffc158a346302ed11aea89e7cf604fdec261ec0bbb7c681d6dcc8885487e"
+      },
+      {
+        "run": "Fresh full notebook rerun",
+        "local_recall_at_10": 0.7055,
+        "kaggle_public_recall_at_10": 0.72222,
+        "submission_sha256": "37ab2f8f668dd6b01546b4743acbc91d91d9d042aef0cb1f3fd2e3c2cffa7c48"
+      }
+    ],
+    "score_range_established": false,
+    "documentation": "README.md#reproducibility-note-for-the-ta"
+  }
+}

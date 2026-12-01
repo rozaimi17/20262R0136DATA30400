@@ -64,8 +64,8 @@ lowest-2 mean, median, top-2 mean, top-10 count, top-1 count, mean log rank) and
 ## Reproducibility check (one-command rebuild)
 
 `bash run_all.sh` in a clean copy (code + notebooks + data only): all notebooks ran, 164 min.
-Files without training were byte-identical to run 2; GPU (MPS) training is not bit-deterministic, so the final file differed
-(dev R@10 0.6810 vs 0.6835; same settings chosen at every step).
+Files without training were byte-identical to run 2; full retraining on MPS produced a different final file
+(dev R@10 0.6810 vs 0.6835; same settings chosen at every step). The exact numerical source of that variation was not isolated.
 
 ## Standalone baseline scores
 
@@ -668,3 +668,68 @@ A stale local results CSV was regenerated from the selected saved artifacts.
 The published results table and clean current-run figures now agree with the
 selected experiment record. Existing submission hashes were verified again;
 the evaluated final CSV and all prediction-method settings are unchanged.
+
+
+## Fresh complete notebook rerun — 2026-12-01
+
+At the user's request, all 15 CSV files in the main submissions folder
+were deleted before executing the unchanged `run_all.sh`. All seven notebooks
+completed and saved their executed outputs locally. Training ran on mps,
+using the same dataset hashes and frozen selected configuration. Runtime was
+144.1 minutes. No fine-tuned checkpoint was reused to skip training.
+
+| Fresh stage | Local Recall@10 |
+|---|---:|
+| Tuned BM25 | 0.5020 |
+| Zero-shot Contriever | 0.4245 |
+| Fine-tuned Contriever, one epoch at 3e-5 | 0.4550 |
+| Hybrid BM25 + dense | 0.6085 |
+| Pairwise MLP reranker | 0.6500 |
+| Reranker + cross-encoder, fixed weight 0.5 | 0.6565 |
+| **Final supervised warm-up + 75/25 lexical blend + competition** | **0.7055** |
+
+The fresh final CSV contains 19,858 test queries with ten distinct valid
+catalog IDs per row, in the original query order. All 9 regenerated CSVs
+were checked for freshness, coverage and valid IDs. Historical candidate CSVs
+were not recreated. Final SHA-256: `37ab2f8f668dd6b01546b4743acbc91d91d9d042aef0cb1f3fd2e3c2cffa7c48`.
+
+Fresh Kaggle public Recall@10: **0.72222 (reported by the user)**. The earlier evaluated file's
+0.72303 score remains attached to its original hash. Fresh execution results are
+recorded in `results/latest_fresh_run.json`. Notebook Markdown summaries were
+refreshed from these results after execution; model code and settings were unchanged.
+
+
+## Kaggle evaluation of the fresh full rerun — 2026-12-01
+
+The user reported public Recall@10 **0.72222** for the fresh canonical CSV
+(SHA-256 `37ab2f8f668dd6b01546b4743acbc91d91d9d042aef0cb1f3fd2e3c2cffa7c48`).
+
+| Run | Local Recall@10 | Kaggle public Recall@10 |
+|---|---:|---:|
+| Previously evaluated 3e-5 + warm-up + 75/25 | 0.7020 | **0.72303** |
+| Fresh full rerun, same configuration | **0.7055** | 0.72222 |
+
+Public Recall@10 decreased by 0.00081 (0.081 percentage points), while local
+Recall@10 increased by 0.0035. The fresh run gained 28 local successes and lost
+21, for a net gain of seven. Local validation and public evaluation use different
+queries, so a gain on one does not establish a gain on the other.
+
+The dataset hashes and all train/dev/test BM25 candidate lists match. Dense,
+ranking and lexical-evidence helper hashes match; dense and warm-up trained
+checkpoint hashes differ after retraining. Training variability is consistent
+with these observations, but a specific numerical source has not been isolated.
+The earlier 0.72303 file remains the best recorded submission and is preserved
+in the evaluated experiment directory. The fresh file is retained as the result
+of this requested full rerun. No training settings or prediction logic were
+changed to record this score.
+
+### Note for the TA: full-retraining variability
+
+The two observed runs above demonstrate that a complete rerun may yield different
+weights, predictions and scores despite using the same selected configuration,
+dataset and seed 42. Fixed seeds alone do not establish complete numerical
+determinism. A specific numerical source has not been isolated, and these two
+scores do not define a guaranteed range for future runs. Each Kaggle score is
+attached to the SHA-256 of the file actually evaluated. See the
+[README reproducibility note](README.md#reproducibility-note-for-the-ta) for the
+TA-facing explanation and both measured results.
