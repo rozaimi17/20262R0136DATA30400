@@ -1,0 +1,270 @@
+\documentclass[acmsmall,screen,nonacm]{acmart}
+% Based on the ACM Small Standard Format template linked in the assignment.
+% The acmsmall layout is retained; nonacm removes sample journal/copyright data.
+\settopmatter{printacmref=false,printfolios=true}
+\setcopyright{none}
+\citestyle{acmnumeric}
+\usepackage{tabularx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\input{metrics}
+\input{review_clues}
+\newcommand{\Rten}{\mathrm{R@10}}
+\newcommand{\Rtwo}{\mathrm{R@200}}
+\newcommand{\zq}{\operatorname{z}}
+\title[Matching Reviews to Products]{Which Product Are These Reviews About? Hybrid Retrieval with Supervised Warm-Up and Lexical Evidence}
+\subtitle{DATA304 --- Big Data Analysis, Fall 2026}
+\author{Student ID 2024320312}
+\authorsaddresses{}
+\renewcommand{\shortauthors}{Student ID 2024320312}
+
+\begin{document}
+\begin{abstract}
+This project identifies a product from five reviews by ranking a catalog of 50,000 products. Tuned BM25 and fine-tuned Contriever retrieval are combined through reciprocal rank fusion, retaining 200 candidates. Two supervised rankers then score this pool: a pairwise warm-up ranker using refreshed semantic features, and a listwise lexical-evidence ranker. Their per-query standardized scores are blended with weights 0.25 and 0.75, respectively, before a soft competition adjustment returns ten distinct product IDs. Experiments compare sparse retrieval, dense retrieval, learning to rank, learning rates and score weights. The best evaluated submission achieved public Kaggle Recall@10 of \BestPublic{}; a separate full rerun is reported to document training variation.
+\end{abstract}
+\keywords{Product matching, BM25, dense retrieval, learning to rank, lexical evidence}
+\maketitle
+
+\section{Task, Data and Evaluation}
+Each instance contains five reviews of one unknown product. The task is to return ten distinct product IDs, ranked from most to least likely, from the complete 50,000-product catalog. Product metadata contains a title, store, features and description; fields can be empty. There are 20,000 labeled instances, 19,858 unlabeled test instances and 500 category paths. Catalog entries do not directly provide review text or category labels.
+
+The labeled instances are divided with seed 42 into 18,000 development-training queries and 2,000 outer validation queries. The 18,000 are split into part A (14,000) for encoder and category learning, and part B (4,000) for ranking. The later 4,000 warm-up anchors are sampled from part A, not an additional held-out split. The outer validation labels are not used for gradient updates. They are reused for development comparisons, which limits the independence of the reported local improvements.
+
+For one relevant product per query, Recall@10 is the fraction of queries whose gold product appears among the first ten predictions. Local results use the 2,000 labeled validation queries; public Kaggle results come from the evaluated submission files. Test labels are unavailable locally. Recall@200 measures candidate coverage and places an upper bound on what a reranker restricted to that pool can recover.
+
+\section{Model and Prediction Method}
+Figure~\ref{fig:framework} shows the selected prediction path. Sparse retrieval supplies exact lexical matches; dense retrieval supplies semantic matches. The final blend combines a warm-up ranker and a lexical-evidence ranker. The cross-encoder supplies a separate experimental comparison.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  font=\small,
+  box/.style={draw=black!65,rounded corners=2pt,align=center,inner sep=3pt,
+              fill=black!3,text width=4.65cm,minimum height=0.86cm},
+  wide/.style={box,text width=10.1cm},
+  flow/.style={-{Latex[length=2mm]},thick,draw=black!75}]
+\node[wide] (inputs) at (0,0) {Five reviews per query + product metadata\\50,000 products: title, store, features, description};
+\node[box] (bm) at (-2.7,-1.2) {BM25: five-review score sum\\$k_1=4,\ b=1$, title $\times2$};
+\node[box] (dense) at (2.7,-1.2) {Fine-tuned Contriever\\Average five review vectors};
+\node[wide] (rrf) at (0,-2.4) {Equal-weight reciprocal rank fusion ($k=60$)\\retain 200 candidates; build 17 matching features};
+\node[box] (warm) at (-2.7,-3.6) {Warm-up ranker (pairwise MLP)\\Refreshed semantic features};
+\node[box] (lex) at (2.7,-3.6) {Lexical-evidence ranker\\47 features; listwise MLP};
+\node[wide] (blend) at (0,-4.8) {$0.25\,\zq(s^{\mathrm{warm}})+0.75\,\zq(s^{\mathrm{lex}})$\\standardize scores within each query};
+\node[wide] (final) at (0,-6.0) {Competition adjustment over dev + test predictions\\14 iterations, strength 1.5 $\longrightarrow$ 10 distinct product IDs};
+\draw[thick,draw=black!75] (inputs.south) -- (0,-0.6);
+\draw[flow] (0,-0.6) -| (bm.north);
+\draw[flow] (0,-0.6) -| (dense.north);
+\draw[thick,draw=black!75] (bm.south) -- (-2.7,-1.8) -- (2.7,-1.8) -- (dense.south);
+\draw[flow] (0,-1.8) -- (rrf.north);
+\draw[thick,draw=black!75] (rrf.south) -- (0,-3.0);
+\draw[flow] (0,-3.0) -| (warm.north);
+\draw[flow] (0,-3.0) -| (lex.north);
+\draw[thick,draw=black!75] (warm.south) -- (-2.7,-4.2) -- (2.7,-4.2) -- (lex.south);
+\draw[flow] (0,-4.2) -- (blend.north);
+\draw[flow] (blend.south) -- (final.north);
+\end{tikzpicture}
+\caption{The final solution. Category probabilities enter the 17 base matching features. The lexical-evidence ranker uses these original features plus 30 lexical features; the warm-up ranker refreshes semantic features on the same candidates. Competition uses predictions, never test labels.}
+\Description{Five reviews and catalog metadata feed BM25 and Contriever. Their rankings merge into 200 candidates. A warm-up ranker and a lexical-evidence ranker produce standardized scores. A 25/75 blend and competition adjustment produce ten product IDs.}
+\label{fig:framework}
+\end{figure}
+
+\subsection{Sparse and Dense Candidate Retrieval}
+BM25 uses lowercased word tokens, English stopword removal and smoothed inverse document frequency~\cite{robertson2009}. The default baseline joins the five reviews and uses $k_1=1.2$, $b=0.75$. The selected document concatenates all metadata fields and repeats the title to increase its contribution. Each review is searched separately, with the five BM25 scores summed for a product. Logarithmic query term-frequency weights reduce the influence of repeated generic words. The selected settings are $k_1=4$ and $b=1$. Training products are not excluded: an early exclusion experiment substantially reduced Kaggle performance.
+
+The dense encoder starts from \path{facebook/contriever-msmarco}, an MS MARCO-adapted Contriever checkpoint~\cite{izacard2022}. Product text uses title, store, features and description. In selected fine-tuned retrieval, each review is encoded separately with mean pooling, normalized, and averaged with the other four; the query vector is normalized again. Each review has its own 128-token budget; product input is limited to 160 tokens. Cosine similarity ranks products. The implemented zero-shot baseline uses unnormalized pooled-vector dot products, so its comparison with fine-tuned retrieval is a practical system comparison, not a training-loss-only ablation.
+
+Both retrievers return 200 candidates. Reciprocal rank fusion~\cite{cormack2009} combines their ranks:
+\begin{equation}
+s_{\mathrm{RRF}}(q,p)=
+\frac{0.5}{60+r_{\mathrm{BM25}}(q,p)}
++\frac{0.5}{60+r_{\mathrm{dense}}(q,p)}.
+\end{equation}
+A missing retrieved rank contributes zero. The top 200 products from the merged rankings form the common pool. Rank fusion avoids directly comparing BM25 and cosine-score scales.
+
+\subsection{Matching Features and Two Learned Scores}
+The base representation has 17 features: joined/per-review BM25 scores; mean, maximum and minimum semantic matches; retrieval ranks; category agreement; store and title matches; metadata properties; and score gaps from the strongest candidate. Separate plain category classifiers predict distributions over 500 leaves from query and product embeddings. Leaf and coarse-category agreement are soft features. Hard category filtering is avoided because an incorrect category prediction can displace the correct product.
+
+The warm-up ranker uses an encoder adapted with labeled part-A anchors. Dense features are refreshed on the fixed candidate lists, and a pairwise MLP is trained on part B. Its score is denoted $s^{\mathrm{warm}}$.
+
+The lexical-evidence ranker appends 15 field-evidence signals to the original 17 features, so it also retains dense and category information. Three field groups are stemmed and matched separately: title unigrams and bigrams, store unigrams, and unigrams from combined features and descriptions. For each field, five signals measure IDF-weighted overlap relative to product and query length, the largest shared IDF, log shared-term count and log overlap mass. Fifteen per-query standardized versions are also appended, yielding $17+15+15=47$ features. A listwise MLP produces $s^{\mathrm{lex}}$. Relative evidence helps distinguish similar products whose broad semantic descriptions are close.
+
+\subsection{Blending and Competition}
+Let $\zq$ standardize candidate scores within a query. The fixed blend is
+\begin{equation}
+z_{qp}=0.75\,\zq(s^{\mathrm{lex}}_{qp})
+       +0.25\,\zq(s^{\mathrm{warm}}_{qp}).
+\end{equation}
+Standardization prevents an arbitrary logit scale from overriding the intended weights. A variant using only the lexical-evidence ranker was tested; retaining the warm-up ranker gave a small improvement in the paired validation comparison.
+
+A soft competition heuristic then compares support for a product across queries. A broadly described product can receive high scores for several queries, while a more distinctive review bundle may provide stronger evidence for it. Candidate weights start as $\exp(\max(z_{qp}-\max_j z_{qj},-30))$. A query makes a stronger claim when that product scores highly and its alternatives are weak; other queries' strong claims reduce its competition message $m_{qp}$. Fourteen updates use damping 0.5 and an unmatched term of 0.035. Final scores are $z_{qp}+1.5\log(\max(m_{qp},10^{-8}))$. All 200 candidates participate jointly across 2,000 validation and 19,858 test queries.
+
+The adjustment allows several queries to return the same product; it assumes no strict uniqueness constraint. It uses no test labels, but changing the set of queries processed together can change its output. Its empirical contribution is tested separately in Section~\ref{sec:competition-ablation}.
+
+\section{Training Process}
+\subsection{Preparation and Five-Review Usage}
+HTML and video placeholders are removed and whitespace is normalized. Sparse retrieval uses word counts; dense models use their pretrained tokenizer; field evidence applies stemming. Empty metadata contributes an empty field rather than an invented value. Vocabulary and IDF statistics come from the provided catalog.
+
+All five reviews contribute to BM25 score summation, inference-time embedding averaging, semantic maximum/minimum features and the joined text used for lexical evidence. During encoder training, a random subset of one to three reviews is encoded and averaged for each query. This reduces memory use and encourages matching even when only part of a review bundle contains discriminative evidence. No additional labeled data is collected.
+
+\subsection{Contrastive Encoder Fine-Tuning}
+The initial encoder is trained on the 14,000 part-A queries for one epoch: batch size 16 and 875 optimizer steps. Each instance supplies its gold product, one randomly selected incorrect product from BM25's top ten, and the other products in the minibatch as negatives. With cosine similarity $c$ and scale 20, the InfoNCE objective~\cite{oord2018} is
+\begin{equation}
+\mathcal L_{\mathrm{enc}}=
+-\frac{1}{B}\sum_{i=1}^{B}
+\log\frac{\exp(20c(q_i,p_i^+))}
+{\sum_{p\in\mathcal D_B}\exp(20c(q_i,p))},
+\end{equation}
+where $\mathcal D_B$ contains batch positives and supplied hard negatives. AdamW uses nominal learning rate $3\times10^{-5}$, warm-up/decay scheduling and weight decay 0.01. Gradients are clipped at norm 1; gradient checkpointing reduces activation memory.
+
+The later supervised warm-up starts from this trained encoder. It uses 4,000 labeled part-A anchors for one further epoch, 250 steps, with constant AdamW learning rate $10^{-5}$ and weight decay 0.01. The selected checkpoint uses only provided labels; the checkpoint comparison is discussed in Section~\ref{sec:blend-ablation}.
+
+\subsection{Category Models and Learning to Rank}
+Query and product category classifiers are trained separately on part A with multiclass cross-entropy. Category-path embeddings initialize their label representations. A plain projection classifier is retained; a label-GCN alternative is diagnostic. Each classifier uses an internal 10\% validation split, AdamW, weight decay and early stopping.
+
+Rankers use part B so that their labeled training queries were not used to fine-tune the initial encoder. Queries whose gold item is absent from the candidate pool are omitted from ranker training. Features are standardized using the retained part-B feature distribution. An internal 10\% query split selects the best state, with patience five. The MLP has hidden layers of 64 and 32 units, ReLU and dropout 0.1. Adam uses learning rate $10^{-3}$, batch size 128 and weight decay $10^{-5}$.
+
+The warm-up ranker uses the RankNet-style pairwise objective~\cite{burges2005},
+\begin{equation}
+\mathcal L_{\mathrm{pair}}=
+\frac{1}{|\mathcal N|}
+\sum_{(q,p^-)\in\mathcal N}
+\log\!\left(1+\exp(s_{qp^-}-s_{qp^+})\right).
+\end{equation}
+The lexical-evidence ranker instead minimizes candidate-list cross-entropy, $-\log \operatorname{softmax}(s_q)_{p^+}$, with a 35-epoch budget and the same early stopping. These objectives learn ordering among plausible products rather than treating retrieval as category prediction alone.
+
+\subsection{Cross-Encoder Comparison}
+The MS MARCO MiniLM-L6 cross-encoder~\cite{minilm} jointly encodes joined review text and a candidate's metadata. The reference model is fine-tuned on 4,000 part-B queries, each with one positive and up to five incorrect products from the reranker's top ten. Binary cross-entropy trains 24,000 pairs for two epochs at learning rate $2\times10^{-5}$. Inputs are truncated to 512 tokens. Standardized cross-encoder scores reorder the top 20 using fixed weight 0.5. This reference is reported separately; adding cross-encoder rescoring \emph{after} supervised warm-up was rejected.
+
+\section{Experimental Results}
+\subsection{Public Comparisons and Fresh Validation}
+Table~\ref{tab:main} compares sparse retrieval, dense retrieval, learning to rank and the final solution. Each local/public pair belongs to its stated run. The public LTR result evaluates the combined LTR and fine-tuned cross-encoder method; an isolated ranker-only Kaggle score is unavailable.
+
+\begin{table}[t]
+\caption{Recorded Recall@10. Earlier rows are historical evaluations, not one common fresh training run. LTR is evaluated together with a fine-tuned cross-encoder. A dash denotes an unreported public score.}
+\label{tab:main}
+\centering
+\small
+\begin{tabularx}{\linewidth}{@{}Xrr@{}}
+\toprule
+Method / evaluated run & Local & Kaggle public\\
+\midrule
+Default BM25 & 0.4110 & 0.43247\\
+Tuned BM25 & 0.5020 & 0.52412\\
+Contriever zero-shot & 0.4245 & 0.45049\\
+Fine-tuned Contriever, earlier $2\times10^{-5}$ & 0.4465 & 0.48343\\
+Hybrid BM25 + dense, earlier run & 0.6030 & 0.62805\\
+LTR + fine-tuned cross-encoder, earlier run & 0.6560 & 0.67922\\
+Pairwise LTR alone, fresh run & 0.6500 & --\\
+Supervised warm-up + 50/50 blend & 0.6995 & 0.71598\\
+Supervised warm-up + 75/25 blend, $2\times10^{-5}$ & 0.7025 & 0.71789\\
+Selected $3\times10^{-5}$, 75/25: earlier best & \BestLocal{} & \textbf{\BestPublic{}}\\
+Same configuration: fresh full rerun & \textbf{\FreshLocal{}} & \FreshPublic{}\\
+$3\times10^{-5}$, lexical-evidence ranker only: B & 0.7000 & --\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+In the fresh run, fine-tuned dense retrieval scores 0.4550 locally and hybrid retrieval scores 0.6085. The pairwise LTR ranker alone scores 0.6500; adding the fine-tuned cross-encoder raises this to 0.6565 on the same validation queries, a net gain of 13 successes. Neither fresh variant has a separate public evaluation. The earlier combined method's 0.67922 public score cannot be attributed to LTR alone. The effects of the final blend and competition adjustment are examined below.
+
+\subsection{Controlled Retrieval Tests}
+Table~\ref{tab:lr} varies the initial encoder learning rate or hard-negative selection while retaining the same data split, epoch count, batch size, candidate settings and seed. Random-negative learning-rate trials used the same selected negative product IDs. The $3\times10^{-5}$ setting leads on both hybrid measures: versus the fresh $2\times10^{-5}$ control it gains 21 net top-ten successes and six net top-200 inclusions on 2,000 queries. Choosing only the highest-ranked wrong product was worse in these tests. These retrieval-only trials have no Kaggle results and do not include downstream warm-up or blending.
+
+\begin{table}[t]
+\caption{Retrieval-only validation trials. Random means one wrong product from BM25's top ten; highest means its highest-ranked wrong product.}
+\label{tab:lr}
+\centering
+\small
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+Initial LR & Negative & Dense $\Rten$ & Hybrid $\Rten$ & Hybrid $\Rtwo$\\
+\midrule
+$1\times10^{-5}$ & Random & 0.4445 & 0.5915 & 0.9450\\
+$2\times10^{-5}$ & Random & 0.4465 & 0.5995 & 0.9480\\
+$3\times10^{-5}$ & Random & \textbf{0.4520} & \textbf{0.6100} & \textbf{0.9510}\\
+$5\times10^{-5}$ & Random & 0.4460 & 0.6095 & 0.9485\\
+$2\times10^{-5}$ & Highest & 0.3850 & 0.5870 & 0.9430\\
+$1\times10^{-5}$ & Highest & 0.3860 & 0.5730 & 0.9405\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+An RRF parameter screen retained equal weights and constant 60; a higher-coverage alternative reduced initial Recall@10 and was not validated through final ranking.
+
+\subsection{Blend and Adaptation Ablations}
+\label{sec:blend-ablation}
+With the earlier $2\times10^{-5}$ models, changing only lexical/warm-up weights from 50/50 to 75/25 improved local recall from 0.6995 to 0.7025, a gain of six queries. The corresponding Kaggle scores appear in Table~\ref{tab:main}. Giving lexical evidence still more weight did not improve local recall.
+
+The full $3\times10^{-5}$ A/B experiment shared trained models, candidate pools and scores. Only the blend changed: A used 75/25 and B used the lexical-evidence ranker alone. A scored 0.7020 locally, B 0.7000. B gained 27 cases and lost 31 relative to A, so the four-query difference supports retaining A but does not establish a robust general advantage. The earlier $2\times10^{-5}$ result is a historical comparison rather than a paired learning-rate control.
+
+In the assignment-style pseudo-label experiment, checkpoint selection retained labeled-only warm-up because later iterations performed worse. Those iterations also added training epochs, so the experiment did not isolate the effect of pseudo-labels.
+
+Adding a cross-encoder after warm-up improved pre-competition recall from 0.6615 to 0.6700 but reduced final recall from 0.6995 to 0.6935, a net loss of 12 queries. It was rejected under those fixed settings.
+
+\subsection{Contribution of Competition Adjustment}
+\label{sec:competition-ablation}
+To isolate competition, we retrospectively ranked the saved 75/25 blended scores directly and compared them with the saved adjusted rankings. Models, candidates and blend weights remain fixed within each run; no retraining is involved. Table~\ref{tab:competition} shows a net gain of 76 validation successes in the earlier run and 83 in the fresh run. The earlier run gains 127 cases and loses 51; the fresh run gains 132 and loses 49. Thus adjustment helps overall while harming some queries. No Kaggle evaluation of the unadjusted blend was recorded, so this supports a local ranking benefit rather than a measured public-score gain.
+
+\begin{table}[t]
+\caption{Controlled competition ablation on the same 2,000 validation queries. Each row uses that run's saved models and 75/25 scores.}
+\label{tab:competition}
+\centering
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Run & Without adjustment & With adjustment & Net correct\\
+\midrule
+Earlier best & 0.6640 & 0.7020 & $+76$\\
+Fresh rerun & 0.6640 & 0.7055 & $+83$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Case Studies and Error Analysis}
+Table~\ref{tab:cases} uses the fresh run's validation predictions. Literal review/title word matches were computed locally; they identify observable clues without attributing the model's decision to a particular feature.
+
+\begin{table}[t]
+\caption{Gold-product ranks in the fresh run. An em dash means outside that stage's top-200 list.}
+\label{tab:cases}
+\centering
+\small
+\begin{tabularx}{\linewidth}{@{}Xrrrr@{}}
+\toprule
+Query / gold product & BM25 & Dense & Hybrid & Final\\
+\midrule
+TR06177 / I21212, mini tart pans & 16 & 13 & 7 & 1\\
+TR05117 / I02299, jumbo cooker & -- & 166 & -- & --\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Success: TR06177.}
+The gold is Bakerdream mini tart pans (I21212). Three reviews contain matching title terms and two contain none, supporting aggregation across the bundle. None mentions the gold store name.
+
+\SuccessReviewClues
+
+The second-ranked product, I45759, also describes nonstick tart pans in a six-piece set and has higher title-word coverage than the gold. The observed clues identify the product type but leave an ambiguous exact-product choice; title coverage alone cannot explain the successful ordering.
+
+\paragraph{Failure: TR05117.}
+The gold is an EPPMO five-quart cooker with a lid (I02299); the first prediction is a Mirro 12-inch frying/saute pan (I36229). Both titles describe nonstick cookware. The gold disappears from the fused candidate pool, making recovery by the final rerankers impossible.
+
+\FailureReviewClues
+
+No review mentions the gold store. The word evidence offers limited support for the exact cookware variant. Improving candidate coverage comes before testing more detailed attribute-sensitive ranking.
+
+\paragraph{Overall error decomposition.}
+In the fresh run, 1,899 of 2,000 gold products enter the candidate pool, giving $\Rtwo=0.9495$, and 1,411 reach the final top ten. The 589 failures comprise 101 missing candidates and 488 ranking errors within the pool. Both retrieval and reranking therefore offer room for improvement.
+
+\section{Reproducibility, Limitations and Discussion}
+Both runs used seed 42, identical data and matching BM25 candidates, but retraining changed the dense and warm-up weights. The best file scored \BestLocal{} locally and \BestPublic{} publicly; the fresh MPS run scored \FreshLocal{} and \FreshPublic{}. Fixed seeds do not guarantee numerical determinism~\cite{pytorchrepro}; the source of variation remains unisolated, and two runs do not establish a guaranteed score range. Exact inference reproduction requires the corresponding trained artifacts alongside the provided \texttt{run\_all.sh} and notebooks.
+
+Repeated tuning on one outer validation split can favor that split; the learning-rate and blend sweeps are exploratory single-seed comparisons. Lexical evidence discards terms with catalog document frequency below two, potentially losing unique identifiers, and token limits can omit useful details. Soft category agreement helps describe broad product families but does not guarantee the exact product. The competition ablation measures a local ranking effect; its dependence on the query batch remains a limitation.
+
+\section{Conclusion}
+The selected blend combines complementary retrieval and ranking signals. Further work should improve candidate coverage and exact-product discrimination, evaluated with repeated seeds or independent validation.
+
+\begingroup
+\interlinepenalty=10000
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{references}
+\endgroup
+\end{document}

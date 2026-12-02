@@ -1,0 +1,673 @@
+{
+  "source_commit": "b836b5ea4b5775e4e7491589798d61f780a9934c",
+  "catalog_products": 50000,
+  "labeled_queries": 20000,
+  "validation_queries": 2000,
+  "test_queries": 19858,
+  "best_local": 0.702,
+  "best_public": 0.72303,
+  "fresh_local": 0.7055,
+  "fresh_public": 0.72222,
+  "best_submission_sha256": "910fffc158a346302ed11aea89e7cf604fdec261ec0bbb7c681d6dcc8885487e",
+  "fresh_submission_sha256": "37ab2f8f668dd6b01546b4743acbc91d91d9d042aef0cb1f3fd2e3c2cffa7c48",
+  "fresh_correct": 1411,
+  "candidate_pool_misses": 101,
+  "gold_available_but_not_top10": 488,
+  "cases": [
+    {
+      "label": "success",
+      "query_id": "TR06177",
+      "gold_item_id": "I21212",
+      "gold_title": "Bakerdream Mini Tart Pans Shells Nonstick Egg Tart Pans Tartlet Mold Sandbakkel Tins Pastry Tart Pans Round Tart Tin Brioche Muffin Cake Mold (6 pcs)",
+      "gold_store": "Bakerdream",
+      "predicted_item_id": "I21212",
+      "predicted_title": "Bakerdream Mini Tart Pans Shells Nonstick Egg Tart Pans Tartlet Mold Sandbakkel Tins Pastry Tart Pans Round Tart Tin Brioche Muffin Cake Mold (6 pcs)",
+      "alternative_item_id": "I45759",
+      "alternative_title": "Mini Tart Pan 4 Inch with Removable Bottom Quiche Pan Nonstick Pie Pan Set of 6PCS Tart Tins Round for Bakeware Cheese Cakes Desserts Cookie Pudding Mold Baking Tool Gold",
+      "gold_rank_by_stage": {
+        "bm25": 16,
+        "dense": 13,
+        "hybrid": 7,
+        "assign": 1
+      },
+      "gold_title_word_coverage": 0.2777777777777778,
+      "alternative_title_word_coverage": 0.45454545454545453,
+      "per_review_gold_title_overlap_counts": [
+        2,
+        0,
+        0,
+        1,
+        4
+      ],
+      "reviews_mentioning_gold_store": 0
+    },
+    {
+      "label": "failure",
+      "query_id": "TR05117",
+      "gold_item_id": "I02299",
+      "gold_title": "EPPMO Hard-Anodized Nonstick Jumbo Cooker, Scratch Resistant Deep Sauté Pan with Lid，Dishwasher Safe, 5 Quart",
+      "gold_store": "EPPMO",
+      "predicted_item_id": "I36229",
+      "predicted_title": "Mirro A7970784 Get A Grip Aluminum Nonstick 12-Inch Fry Pan / Saute Pan Cookware, Black",
+      "alternative_item_id": "I36229",
+      "alternative_title": "Mirro A7970784 Get A Grip Aluminum Nonstick 12-Inch Fry Pan / Saute Pan Cookware, Black",
+      "gold_rank_by_stage": {
+        "bm25": null,
+        "dense": 166,
+        "hybrid": null,
+        "assign": null
+      },
+      "gold_title_word_coverage": 0.13333333333333333,
+      "alternative_title_word_coverage": 0.09090909090909091,
+      "per_review_gold_title_overlap_counts": [
+        0,
+        2,
+        1,
+        0,
+        1
+      ],
+      "reviews_mentioning_gold_store": 0
+    }
+  ],
+  "fresh_stage_metrics": {
+    "01": {
+      "default": {
+        "R@1": 0.155,
+        "R@10": 0.411,
+        "R@50": 0.672,
+        "R@100": 0.7775,
+        "R@200": 0.8415,
+        "MRR": 0.2391665876029606
+      },
+      "B": {
+        "joined, query tf=count": {
+          "R@1": 0.1535,
+          "R@10": 0.41,
+          "R@50": 0.6685,
+          "R@100": 0.77,
+          "R@200": 0.8415,
+          "MRR": 0.2378998635999508
+        },
+        "joined, query tf=log": {
+          "R@1": 0.155,
+          "R@10": 0.411,
+          "R@50": 0.672,
+          "R@100": 0.7775,
+          "R@200": 0.8415,
+          "MRR": 0.2391665876029606
+        },
+        "joined, query tf=binary": {
+          "R@1": 0.1305,
+          "R@10": 0.3725,
+          "R@50": 0.6065,
+          "R@100": 0.706,
+          "R@200": 0.794,
+          "MRR": 0.20806451187079897
+        },
+        "per review, score sum": {
+          "R@1": 0.1545,
+          "R@10": 0.4145,
+          "R@50": 0.673,
+          "R@100": 0.7775,
+          "R@200": 0.8445,
+          "MRR": 0.24009704928652756
+        },
+        "per review, RRF": {
+          "R@1": 0.1015,
+          "R@10": 0.3545,
+          "R@50": 0.645,
+          "R@100": 0.743,
+          "R@200": 0.8225,
+          "MRR": 0.18760503188215547
+        }
+      },
+      "C": {
+        "title": {
+          "R@1": 0.1525,
+          "R@10": 0.391,
+          "R@50": 0.6385,
+          "R@100": 0.7415,
+          "R@200": 0.8235,
+          "MRR": 0.23275146936545635
+        },
+        "title+store": {
+          "R@1": 0.1635,
+          "R@10": 0.4055,
+          "R@50": 0.6415,
+          "R@100": 0.742,
+          "R@200": 0.8195,
+          "MRR": 0.24444749264419835
+        },
+        "title+store+features": {
+          "R@1": 0.1945,
+          "R@10": 0.473,
+          "R@50": 0.72,
+          "R@100": 0.82,
+          "R@200": 0.887,
+          "MRR": 0.2866907206261478
+        },
+        "all fields": {
+          "R@1": 0.2005,
+          "R@10": 0.498,
+          "R@50": 0.748,
+          "R@100": 0.8435,
+          "R@200": 0.9055,
+          "MRR": 0.2962264643047268
+        },
+        "all fields, title x2": {
+          "R@1": 0.2115,
+          "R@10": 0.5195,
+          "R@50": 0.7695,
+          "R@100": 0.858,
+          "R@200": 0.916,
+          "MRR": 0.3158915090119875
+        }
+      },
+      "D": {
+        "best BM25": {
+          "R@1": 0.2075,
+          "R@10": 0.502,
+          "R@50": 0.7445,
+          "R@100": 0.8485,
+          "R@200": 0.905,
+          "MRR": 0.30266472182041343
+        },
+        "best BM25 + exclude training items": {
+          "R@1": 0.258,
+          "R@10": 0.5875,
+          "R@50": 0.8315,
+          "R@100": 0.902,
+          "R@200": 0.943,
+          "MRR": 0.36527578840216385
+        }
+      },
+      "best": {
+        "k1": 4.0,
+        "b": 1.0,
+        "fields": "all fields, title x2",
+        "per_review": true
+      },
+      "final_dev": {
+        "R@1": 0.2075,
+        "R@10": 0.502,
+        "R@50": 0.7445,
+        "R@100": 0.8485,
+        "R@200": 0.905,
+        "MRR": 0.30266472182041343
+      }
+    },
+    "02": {
+      "dense_zero_shot": {
+        "R@1": 0.1575,
+        "R@10": 0.4245,
+        "R@50": 0.6945,
+        "R@100": 0.7955,
+        "R@200": 0.873,
+        "MRR": 0.24707724298242909
+      },
+      "dense_fine_tuned": {
+        "R@1": 0.1675,
+        "R@10": 0.455,
+        "R@50": 0.7225,
+        "R@100": 0.8215,
+        "R@200": 0.903,
+        "MRR": 0.2644097302001277
+      },
+      "hybrid": {
+        "R@1": 0.273,
+        "R@10": 0.6085,
+        "R@50": 0.8415,
+        "R@100": 0.9035,
+        "R@200": 0.9495,
+        "MRR": 0.38260471692555054
+      },
+      "best_alpha": 0.5,
+      "alpha_grid": {
+        "0.1": {
+          "R@1": 0.2265,
+          "R@10": 0.4895,
+          "R@50": 0.743,
+          "R@100": 0.849,
+          "R@200": 0.903,
+          "MRR": 0.3169321850190172
+        },
+        "0.2": {
+          "R@1": 0.243,
+          "R@10": 0.5225,
+          "R@50": 0.7745,
+          "R@100": 0.8645,
+          "R@200": 0.9115,
+          "MRR": 0.3410121673566172
+        },
+        "0.3": {
+          "R@1": 0.257,
+          "R@10": 0.56,
+          "R@50": 0.8075,
+          "R@100": 0.875,
+          "R@200": 0.942,
+          "MRR": 0.3590490852975514
+        },
+        "0.4": {
+          "R@1": 0.264,
+          "R@10": 0.589,
+          "R@50": 0.8245,
+          "R@100": 0.9015,
+          "R@200": 0.9465,
+          "MRR": 0.37141653315387657
+        },
+        "0.5": {
+          "R@1": 0.273,
+          "R@10": 0.6085,
+          "R@50": 0.8415,
+          "R@100": 0.9035,
+          "R@200": 0.9495,
+          "MRR": 0.38260471692555054
+        },
+        "0.6": {
+          "R@1": 0.2745,
+          "R@10": 0.602,
+          "R@50": 0.8325,
+          "R@100": 0.9015,
+          "R@200": 0.9515,
+          "MRR": 0.38110107104023794
+        },
+        "0.7": {
+          "R@1": 0.262,
+          "R@10": 0.5885,
+          "R@50": 0.8185,
+          "R@100": 0.8865,
+          "R@200": 0.9385,
+          "MRR": 0.3686684156688922
+        },
+        "0.8": {
+          "R@1": 0.257,
+          "R@10": 0.556,
+          "R@50": 0.7945,
+          "R@100": 0.878,
+          "R@200": 0.9155,
+          "MRR": 0.3584751413105844
+        },
+        "0.9": {
+          "R@1": 0.246,
+          "R@10": 0.5265,
+          "R@50": 0.7725,
+          "R@100": 0.8635,
+          "R@200": 0.905,
+          "MRR": 0.3401559947876883
+        }
+      },
+      "train_steps": 875,
+      "final_loss": 0.8399921730160713
+    },
+    "03": {
+      "reviews_to_category": {
+        "acc": 0.678,
+        "macro_f1": 0.5560436474444612,
+        "acc_level1": 0.9565,
+        "top5_acc": 0.917
+      },
+      "reviews_to_category_gcn": {
+        "acc": 0.657,
+        "macro_f1": 0.528998464799613,
+        "acc_level1": 0.9425,
+        "top5_acc": 0.9085
+      },
+      "use_gcn": false,
+      "items_to_category": {
+        "acc": 0.7945,
+        "macro_f1": 0.6983747004480197,
+        "acc_level1": 0.969,
+        "top5_acc": 0.9555
+      },
+      "soft_vs_hard": {
+        "hybrid (Stage 02)": {
+          "R@1": 0.273,
+          "R@10": 0.6085,
+          "R@50": 0.8415,
+          "R@100": 0.9035,
+          "R@200": 0.9495,
+          "MRR": 0.38260471692555054
+        },
+        "+ soft category, w=0.002": {
+          "R@1": 0.239,
+          "R@10": 0.602,
+          "R@50": 0.845,
+          "R@100": 0.909,
+          "R@200": 0.9495,
+          "MRR": 0.3606430342055446
+        },
+        "+ soft category, w=0.005": {
+          "R@1": 0.1965,
+          "R@10": 0.5915,
+          "R@50": 0.8455,
+          "R@100": 0.9095,
+          "R@200": 0.9495,
+          "MRR": 0.32150927776797
+        },
+        "+ soft category, w=0.01": {
+          "R@1": 0.1635,
+          "R@10": 0.557,
+          "R@50": 0.8345,
+          "R@100": 0.91,
+          "R@200": 0.9495,
+          "MRR": 0.28580631210815816
+        },
+        "+ soft category, w=0.02": {
+          "R@1": 0.13,
+          "R@10": 0.4835,
+          "R@50": 0.8065,
+          "R@100": 0.902,
+          "R@200": 0.9495,
+          "MRR": 0.23962758414563065
+        },
+        "+ soft category, w=0.05": {
+          "R@1": 0.088,
+          "R@10": 0.364,
+          "R@50": 0.734,
+          "R@100": 0.884,
+          "R@200": 0.9495,
+          "MRR": 0.17876058042714288
+        },
+        "+ hard filter (top-5 leaves)": {
+          "R@1": 0.254,
+          "R@10": 0.566,
+          "R@50": 0.8095,
+          "R@100": 0.8885,
+          "R@200": 0.9495,
+          "MRR": 0.35821577718504843
+        }
+      },
+      "best_w": 0.002
+    },
+    "04": {
+      "leakage": {
+        "trained on part A (seen by dense model)": {
+          "train-split R@10 (val)": 0.7015706896781921,
+          "dev R@10": 0.6384999752044678
+        },
+        "trained on part B (unseen)": {
+          "train-split R@10 (val)": 0.7161458134651184,
+          "dev R@10": 0.6535000205039978
+        }
+      },
+      "objectives": {
+        "hybrid order (no reranker)": {
+          "R@1": 0.273,
+          "R@10": 0.6085,
+          "R@50": 0.8415,
+          "MRR": 0.38260471692555054
+        },
+        "point-wise MLP": {
+          "R@1": 0.2875,
+          "R@10": 0.649,
+          "R@50": 0.8645,
+          "MRR": 0.40593190551455544
+        },
+        "pair-wise MLP (RankNet)": {
+          "R@1": 0.318,
+          "R@10": 0.65,
+          "R@50": 0.8675,
+          "MRR": 0.42585993736493366
+        },
+        "list-wise MLP": {
+          "R@1": 0.321,
+          "R@10": 0.6535,
+          "R@50": 0.8685,
+          "MRR": 0.42709976854083903
+        },
+        "list-wise linear": {
+          "R@1": 0.314,
+          "R@10": 0.644,
+          "R@50": 0.8655,
+          "MRR": 0.42307929916942444
+        }
+      },
+      "best": "pair-wise MLP (RankNet)",
+      "importance": {
+        "bm25": 0.07099997997283936,
+        "dense": 0.0769999623298645,
+        "category": -0.000500023365020752,
+        "lexical aspects": 0.03049999475479126,
+        "hybrid rank": 0.0,
+        "document": 0.010999977588653564
+      },
+      "cross_encoder": {
+        "reranker": {
+          "R@1": 0.318,
+          "R@10": 0.65,
+          "MRR": 0.42585993736493366
+        },
+        "cross-encoder zero-shot (top-20)": {
+          "R@1": 0.1215,
+          "R@10": 0.4945,
+          "MRR": 0.2374042737346183
+        },
+        "cross-encoder fine-tuned alone (top-20)": {
+          "R@1": 0.16,
+          "R@10": 0.5595,
+          "MRR": 0.28263746287949476
+        },
+        "reranker + 0.25 x CE (fine-tuned)": {
+          "R@1": 0.326,
+          "R@10": 0.654,
+          "MRR": 0.4336486667749285
+        },
+        "reranker + 0.5 x CE (fine-tuned)": {
+          "R@1": 0.3375,
+          "R@10": 0.6565,
+          "MRR": 0.44110050479543916
+        },
+        "reranker + 1.0 x CE (fine-tuned)": {
+          "R@1": 0.3205,
+          "R@10": 0.653,
+          "MRR": 0.4282620627335451
+        },
+        "reranker + 2.0 x CE (fine-tuned)": {
+          "R@1": 0.264,
+          "R@10": 0.632,
+          "MRR": 0.3820034015718653
+        }
+      },
+      "ce_weight": 0.5,
+      "review_spread": null,
+      "dev_reranker_only": {
+        "R@1": 0.318,
+        "R@10": 0.65,
+        "R@50": 0.8675,
+        "R@100": 0.9285,
+        "R@200": 0.9495,
+        "MRR": 0.42585993736493366
+      },
+      "dev_final": {
+        "R@1": 0.3375,
+        "R@10": 0.6565,
+        "R@50": 0.8675,
+        "R@100": 0.9285,
+        "R@200": 0.9495,
+        "MRR": 0.44110050479543916
+      }
+    },
+    "05": {
+      "strategy": "supervised_warmup",
+      "lexical_weight": 0.75,
+      "warmup_weight": 0.25,
+      "n_pseudo": 0,
+      "self_training": null,
+      "warmup": {
+        "reranker (Stage 04)": {
+          "R@1": 0.3375,
+          "R@10": 0.6565,
+          "R@50": 0.8675,
+          "MRR": 0.44110050479543916
+        },
+        "+ supervised warm-up": {
+          "R@1": 0.322,
+          "R@10": 0.6545,
+          "R@50": 0.8705,
+          "MRR": 0.43092082308401497
+        }
+      },
+      "feature_ablation": {
+        "all features": 0.6499999761581421,
+        "without bm25": 0.6309999823570251,
+        "without dense": 0.6349999904632568,
+        "without category": 0.6480000019073486,
+        "without lexical aspects": 0.6399999856948853,
+        "without hybrid rank": 0.6545000076293945,
+        "without document": 0.6464999914169312
+      },
+      "base": "warmup",
+      "assignment": {
+        "no assignment": {
+          "R@1": 0.322,
+          "R@10": 0.6545,
+          "R@50": 0.8705,
+          "R@100": 0.929,
+          "R@200": 0.9495,
+          "MRR": 0.43092082308401497
+        },
+        "lexical competition": {
+          "R@1": 0.3575,
+          "R@10": 0.7055,
+          "R@50": 0.8885,
+          "R@100": 0.936,
+          "R@200": 0.9495,
+          "MRR": 0.4709625235235545
+        }
+      },
+      "assignment_best": "lexical competition",
+      "assignment_by_base": {
+        "warmup": {
+          "no assignment": {
+            "R@1": 0.322,
+            "R@10": 0.6545,
+            "R@50": 0.8705,
+            "R@100": 0.929,
+            "R@200": 0.9495,
+            "MRR": 0.43092082308401497
+          },
+          "lexical competition": {
+            "R@1": 0.3575,
+            "R@10": 0.7055,
+            "R@50": 0.8885,
+            "R@100": 0.936,
+            "R@200": 0.9495,
+            "MRR": 0.4709625235235545
+          }
+        }
+      },
+      "pipeline": {
+        "BM25 default (joined, k1=1.2, b=0.75)": {
+          "R@1": 0.155,
+          "R@10": 0.411,
+          "MRR": 0.2391665876029606
+        },
+        "BM25 tuned (final candidates)": {
+          "R@1": 0.2075,
+          "R@10": 0.502,
+          "MRR": 0.30266472182041343
+        },
+        "Dense zero-shot (Contriever)": {
+          "R@1": 0.1575,
+          "R@10": 0.4245,
+          "MRR": 0.24707724298242909
+        },
+        "Dense fine-tuned (InfoNCE)": {
+          "R@1": 0.1675,
+          "R@10": 0.455,
+          "MRR": 0.2644097302001277
+        },
+        "Hybrid BM25 + dense": {
+          "R@1": 0.273,
+          "R@10": 0.6085,
+          "MRR": 0.38260471692555054
+        },
+        "+ soft category score (w=0.002)": {
+          "R@1": 0.239,
+          "R@10": 0.602,
+          "MRR": 0.3606430342055446
+        },
+        "+ LTR reranker": {
+          "R@1": 0.318,
+          "R@10": 0.65,
+          "MRR": 0.42585993736493366
+        },
+        "+ fine-tuned cross-encoder (top-20)": {
+          "R@1": 0.3375,
+          "R@10": 0.6565,
+          "MRR": 0.44110050479543916
+        },
+        "+ supervised warm-up": {
+          "R@1": 0.322,
+          "R@10": 0.6545,
+          "MRR": 0.43092082308401497
+        },
+        "+ lexical75 warmup25 competition": {
+          "R@1": 0.3575,
+          "R@10": 0.7055,
+          "MRR": 0.4709625235235545
+        }
+      },
+      "final": "assign",
+      "blend_comparison": {
+        "lexical75_warmup25": {
+          "lexical_weight": 0.75,
+          "warmup_weight": 0.25,
+          "dev": {
+            "R@1": 0.3575,
+            "R@10": 0.7055,
+            "R@50": 0.8885,
+            "R@100": 0.936,
+            "R@200": 0.9495,
+            "MRR": 0.4709625235235545
+          },
+          "kaggle_public": null
+        }
+      }
+    }
+  },
+  "competition_ablation": {
+    "earlier_best_run": {
+      "validation_queries": 2000,
+      "before_recall_at_10": 0.664,
+      "after_recall_at_10": 0.702,
+      "before_correct": 1328,
+      "after_correct": 1404,
+      "gained_queries": 127,
+      "lost_queries": 51,
+      "controls": "Same saved models, candidate lists and 75/25 scores; only competition adjustment differs.",
+      "adjustment_uses_test_labels": false,
+      "recomputed_order_matches_saved": true,
+      "kaggle_without_adjustment": null
+    },
+    "fresh_run": {
+      "validation_queries": 2000,
+      "before_recall_at_10": 0.664,
+      "after_recall_at_10": 0.7055,
+      "before_correct": 1328,
+      "after_correct": 1411,
+      "gained_queries": 132,
+      "lost_queries": 49,
+      "controls": "Same saved models, candidate lists and 75/25 scores; only competition adjustment differs.",
+      "adjustment_uses_test_labels": false,
+      "recomputed_order_matches_saved": true,
+      "kaggle_without_adjustment": null
+    }
+  },
+  "literal_case_clue_diagnostics": [
+    {
+      "query_id": "TR06177",
+      "shared_title_match_count": 4,
+      "gold_title_only_match_count": 1,
+      "competitor_title_only_match_count": 6
+    },
+    {
+      "query_id": "TR05117",
+      "shared_title_match_count": 1,
+      "gold_title_only_match_count": 1,
+      "competitor_title_only_match_count": 0
+    }
+  ],
+  "raw_review_text_exported": false,
+  "review_text_sent_to_external_llm": false
+}

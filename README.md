@@ -37,6 +37,16 @@ Notebook 06 reads this record when assigning the final submission's public score
 
 Public scores belong to the exact evaluated CSV hashes. The fresh `submissions/2024320312_final.csv` has SHA-256 `37ab2f8f668dd6b01546b4743acbc91d91d9d042aef0cb1f3fd2e3c2cffa7c48`. Fresh public score: **0.72222 (reported by the user)**. The earlier evaluated Variant A scored 0.72303; a different CSV cannot inherit that score. Full comparisons are in `experiments.md`, `results/latest_fresh_run.json` and `outputs/results_table.csv`.
 
+## Report
+
+The current report is **7 pages, including references**, in the required ACM Small format, under Student ID **2024320312**.
+
+- [Report PDF for LMS](report/2024320312_report.pdf)
+- [Editable LaTeX source](report/report.tex)
+- [Overleaf source bundle](report/2024320312_report_sources.zip)
+
+These files contain the simplified report, clarified ranker descriptions, expanded case analysis and controlled competition ablation.
+
 ## Setup
 
 ```bash
@@ -123,6 +133,10 @@ For assessment, please distinguish the **previously evaluated best file (0.72303
 
 ## Repository layout
 
+Saved files are organized into the current pipeline outputs and one preserved best-run archive. The latter remains at `outputs/experiments/lr3e5_blend_full_rerun/` so its evaluated submission and trained artifacts stay separate from fresh retraining.
+
+Retired experiment settings, scores and source code are consolidated in [one historical archive](results/experiment_history.zip). Their unused trained checkpoints, bulk predictions, old project copies and caches were removed. The [cleanup record](results/cleanup_manifest.json) lists the changes and verification. Notebook 05 now saves final predictions once as `assign_dev.pkl` / `assign_test.pkl`; notebook 06 saves one copy of each final framework and results image. These storage changes were checked against all 21,858 existing query rankings without retraining or creating submissions.
+
 | Path | Purpose |
 |---|---|
 | `data/` | Provided dataset (not tracked) |
@@ -130,5 +144,7 @@ For assessment, please distinguish the **previously evaluated best file (0.72303
 | `outputs/` | Generated intermediate files (ignored), plus the published results table and selected figures |
 | `submissions/` | Kaggle CSVs (not tracked) |
 | `experiments.md` | Experiment log, used for the report's results table |
+| `report/` | Current report PDF, editable LaTeX sources and checked numerical evidence |
+| `results/` | Evaluated-score records, compact historical experiment archive and cleanup verification |
 | `run_all.sh` | Executes all notebooks in order |
 | `requirements.txt` | Python dependencies |

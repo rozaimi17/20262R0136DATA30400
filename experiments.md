@@ -170,4 +170,6 @@
 - Notebook 06 generates the current results table and framework figures, and assigns public scores only when CSV hashes match the recorded evaluations.
 - Earlier best run and file hash: [`results/selected_experiment.json`](results/selected_experiment.json).
 - Fresh rerun and file hashes: [`results/latest_fresh_run.json`](results/latest_fresh_run.json).
-- Detailed artifacts are under `outputs/experiments/`: `p2c_pseudolabel/`, `lexical_weight_sweep/`, `lexical_weight_followup/`, `retrieval_fusion_grid/`, `contriever_lr_negatives/` and `lr3e5_blend_full_rerun/`.
+- Historical trial settings, results and source code are consolidated in [`results/experiment_history.zip`](results/experiment_history.zip); retired model weights and bulk prediction caches were removed.
+- The selected run's trained artifacts, score arrays, rankings and evaluated submissions remain under `outputs/experiments/lr3e5_blend_full_rerun/`. Redundant ranking copies were removed after verifying exact reconstruction from the retained order arrays and candidates.
+- [`results/cleanup_manifest.json`](results/cleanup_manifest.json) records the storage cleanup and checks that all 21,858 current query rankings stayed unchanged. No retraining or new CSV generation was involved.

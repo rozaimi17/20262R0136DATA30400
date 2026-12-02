@@ -1,0 +1,303 @@
+{
+  "scope": "Storage cleanup only; selected models, settings, final rankings, report and submission CSVs preserved.",
+  "historical_records_archive": "results/experiment_history.zip",
+  "archived_records_and_source_files": 64,
+  "regular_files_removed": 252,
+  "regular_file_bytes_removed": 10842533740,
+  "removed": [
+    {
+      "path": "outputs/experiments/lexical_weight_followup",
+      "reason": "Retired trial; settings, results and source retained in results/experiment_history.zip.",
+      "regular_files_removed": 5,
+      "regular_file_bytes_removed": 69951033
+    },
+    {
+      "path": "outputs/experiments/p2c_pseudolabel",
+      "reason": "Retired trial; settings, results and source retained in results/experiment_history.zip.",
+      "regular_files_removed": 28,
+      "regular_file_bytes_removed": 1088901835
+    },
+    {
+      "path": "outputs/experiments/notebook_restore",
+      "reason": "Retired trial; settings, results and source retained in results/experiment_history.zip.",
+      "regular_files_removed": 14,
+      "regular_file_bytes_removed": 202467
+    },
+    {
+      "path": "outputs/experiments/warmup_cross_encoder",
+      "reason": "Retired trial; settings, results and source retained in results/experiment_history.zip.",
+      "regular_files_removed": 8,
+      "regular_file_bytes_removed": 89191561
+    },
+    {
+      "path": "outputs/experiments/contriever_lr_negatives",
+      "reason": "Retired trial; settings, results and source retained in results/experiment_history.zip.",
+      "regular_files_removed": 77,
+      "regular_file_bytes_removed": 3831575307
+    },
+    {
+      "path": "outputs/experiments/retrieval_fusion_grid",
+      "reason": "Retired trial; settings, results and source retained in results/experiment_history.zip.",
+      "regular_files_removed": 2,
+      "regular_file_bytes_removed": 5784
+    },
+    {
+      "path": "outputs/experiments/before_0_72303_adoption",
+      "reason": "Retired trial; settings, results and source retained in results/experiment_history.zip.",
+      "regular_files_removed": 67,
+      "regular_file_bytes_removed": 4008216484
+    },
+    {
+      "path": "outputs/experiments/lexical_weight_sweep",
+      "reason": "Retired trial; settings, results and source retained in results/experiment_history.zip.",
+      "regular_files_removed": 3,
+      "regular_file_bytes_removed": 34977292
+    },
+    {
+      "path": "outputs/lexical75_warmup25_dev.pkl",
+      "reason": "Byte-identical duplicate of assign_dev.pkl.",
+      "regular_files_removed": 1,
+      "regular_file_bytes_removed": 28832040
+    },
+    {
+      "path": "outputs/lexical75_warmup25_test.pkl",
+      "reason": "Byte-identical duplicate of assign_test.pkl.",
+      "regular_files_removed": 1,
+      "regular_file_bytes_removed": 286272676
+    },
+    {
+      "path": "outputs/experiments/lr3e5_blend_full_rerun/outputs/lexical75_warmup25_dev.pkl",
+      "reason": "Byte-identical duplicate of assign_dev.pkl.",
+      "regular_files_removed": 1,
+      "regular_file_bytes_removed": 28832040
+    },
+    {
+      "path": "outputs/experiments/lr3e5_blend_full_rerun/outputs/lexical75_warmup25_test.pkl",
+      "reason": "Byte-identical duplicate of assign_test.pkl.",
+      "regular_files_removed": 1,
+      "regular_file_bytes_removed": 286272676
+    },
+    {
+      "path": "outputs/experiments/lr3e5_blend_full_rerun/outputs/lexical_only_dev.pkl",
+      "reason": "Exactly reconstructible from retained hybrid candidates and lexical_only_order.npy; comparison CSV retained.",
+      "regular_files_removed": 1,
+      "regular_file_bytes_removed": 28832040
+    },
+    {
+      "path": "outputs/experiments/lr3e5_blend_full_rerun/outputs/lexical_only_test.pkl",
+      "reason": "Exactly reconstructible from retained hybrid candidates and lexical_only_order.npy; comparison CSV retained.",
+      "regular_files_removed": 1,
+      "regular_file_bytes_removed": 286272676
+    },
+    {
+      "path": "outputs/dense_st",
+      "reason": "Legacy self-training checkpoint not used by the selected warm-up pipeline.",
+      "regular_files_removed": 4,
+      "regular_file_bytes_removed": 438664264
+    },
+    {
+      "path": "outputs/selftrain_dev.pkl",
+      "reason": "Obsolete alias, adoption metadata or refresh log; current records and fresh run log retained.",
+      "regular_files_removed": 1,
+      "regular_file_bytes_removed": 30592223
+    },
+    {
+      "path": "outputs/selftrain_test.pkl",
+      "reason": "Obsolete alias, adoption metadata or refresh log; current records and fresh run log retained.",
+      "regular_files_removed": 1,
+      "regular_file_bytes_removed": 303747899
+    },
+    {
+      "path": "outputs/selected_run.json",
+      "reason": "Obsolete alias, adoption metadata or refresh log; current records and fresh run log retained.",
+      "regular_files_removed": 1,
+      "regular_file_bytes_removed": 3173
+    },
+    {
+      "path": "outputs/adoption_0_72303_verification.log",
+      "reason": "Obsolete alias, adoption metadata or refresh log; current records and fresh run log retained.",
+      "regular_files_removed": 1,
+      "regular_file_bytes_removed": 6824
+    },
+    {
+      "path": "outputs/current_experiment_report_refresh.log",
+      "reason": "Obsolete alias, adoption metadata or refresh log; current records and fresh run log retained.",
+      "regular_files_removed": 1,
+      "regular_file_bytes_removed": 5717
+    },
+    {
+      "path": "outputs/current_results_image_refresh.log",
+      "reason": "Obsolete alias, adoption metadata or refresh log; current records and fresh run log retained.",
+      "regular_files_removed": 1,
+      "regular_file_bytes_removed": 5717
+    },
+    {
+      "path": "outputs/run_all.log",
+      "reason": "Obsolete alias, adoption metadata or refresh log; current records and fresh run log retained.",
+      "regular_files_removed": 1,
+      "regular_file_bytes_removed": 3459
+    },
+    {
+      "path": "outputs/figures/06_final_pipeline_02_1.png",
+      "reason": "Duplicate view; canonical framework.png or results_table.png retained.",
+      "regular_files_removed": 1,
+      "regular_file_bytes_removed": 88410
+    },
+    {
+      "path": "outputs/figures/06_final_pipeline_03_1.png",
+      "reason": "Duplicate view; canonical framework.png or results_table.png retained.",
+      "regular_files_removed": 1,
+      "regular_file_bytes_removed": 84156
+    },
+    {
+      "path": "outputs/runs/fresh_20261201_132329/ipython",
+      "reason": "Temporary launcher environment or completed-run helper; run log, manifest and result records retained.",
+      "regular_files_removed": 1,
+      "regular_file_bytes_removed": 371
+    },
+    {
+      "path": "outputs/runs/fresh_20261201_132329/jupyter_config",
+      "reason": "Temporary launcher environment or completed-run helper; run log, manifest and result records retained.",
+      "regular_files_removed": 2,
+      "regular_file_bytes_removed": 3405
+    },
+    {
+      "path": "outputs/runs/fresh_20261201_132329/jupyter_data",
+      "reason": "Temporary launcher environment or completed-run helper; run log, manifest and result records retained.",
+      "regular_files_removed": 1,
+      "regular_file_bytes_removed": 198
+    },
+    {
+      "path": "outputs/runs/fresh_20261201_132329/launch.py",
+      "reason": "Temporary launcher environment or completed-run helper; run log, manifest and result records retained.",
+      "regular_files_removed": 1,
+      "regular_file_bytes_removed": 9623
+    },
+    {
+      "path": "outputs/runs/fresh_20261201_132329/monitor.py",
+      "reason": "Temporary launcher environment or completed-run helper; run log, manifest and result records retained.",
+      "regular_files_removed": 1,
+      "regular_file_bytes_removed": 1628
+    },
+    {
+      "path": "outputs/runs/fresh_20261201_132329/monitor_seen.json",
+      "reason": "Temporary launcher environment or completed-run helper; run log, manifest and result records retained.",
+      "regular_files_removed": 1,
+      "regular_file_bytes_removed": 135
+    },
+    {
+      "path": "outputs/runs/fresh_20261201_132329/refresh_score_display.py",
+      "reason": "Temporary launcher environment or completed-run helper; run log, manifest and result records retained.",
+      "regular_files_removed": 1,
+      "regular_file_bytes_removed": 2122
+    },
+    {
+      "path": "outputs/runs/fresh_20261201_132329/update_summaries.py",
+      "reason": "Temporary launcher environment or completed-run helper; run log, manifest and result records retained.",
+      "regular_files_removed": 1,
+      "regular_file_bytes_removed": 12329
+    },
+    {
+      "path": "outputs/experiments/lr3e5_blend_full_rerun/outputs/figures/00_data_exploration_05_1.png",
+      "reason": "Byte-identical copy of the current diagnostic figure.",
+      "regular_files_removed": 1,
+      "regular_file_bytes_removed": 30286
+    },
+    {
+      "path": "outputs/experiments/lr3e5_blend_full_rerun/outputs/figures/00_data_exploration_01_1.png",
+      "reason": "Byte-identical copy of the current diagnostic figure.",
+      "regular_files_removed": 1,
+      "regular_file_bytes_removed": 29162
+    },
+    {
+      "path": "outputs/experiments/lr3e5_blend_full_rerun/outputs/figures/00_data_exploration_03_1.png",
+      "reason": "Byte-identical copy of the current diagnostic figure.",
+      "regular_files_removed": 1,
+      "regular_file_bytes_removed": 25124
+    },
+    {
+      "path": "outputs/experiments/lr3e5_blend_full_rerun/outputs/figures/00_data_exploration_04_1.png",
+      "reason": "Byte-identical copy of the current diagnostic figure.",
+      "regular_files_removed": 1,
+      "regular_file_bytes_removed": 31686
+    },
+    {
+      "path": "outputs/experiments/lr3e5_blend_full_rerun/outputs/figures/00_data_exploration_02_1.png",
+      "reason": "Byte-identical copy of the current diagnostic figure.",
+      "regular_files_removed": 1,
+      "regular_file_bytes_removed": 38655
+    },
+    {
+      "path": "outputs/experiments/lr3e5_blend_full_rerun/outputs/figures/01_bm25_01_1.png",
+      "reason": "Byte-identical copy of the current diagnostic figure.",
+      "regular_files_removed": 1,
+      "regular_file_bytes_removed": 54207
+    },
+    {
+      "path": "outputs/experiments/lr3e5_blend_full_rerun/outputs/matplotlib_cache",
+      "reason": "Regenerable cache or notebook checkpoint.",
+      "regular_files_removed": 1,
+      "regular_file_bytes_removed": 302420
+    },
+    {
+      "path": "outputs/experiments/lr3e5_blend_full_rerun/notebooks/__pycache__",
+      "reason": "Regenerable cache or notebook checkpoint.",
+      "regular_files_removed": 4,
+      "regular_file_bytes_removed": 62804
+    },
+    {
+      "path": "outputs/matplotlib_cache",
+      "reason": "Regenerable cache or notebook checkpoint.",
+      "regular_files_removed": 1,
+      "regular_file_bytes_removed": 289954
+    },
+    {
+      "path": "notebooks/__pycache__",
+      "reason": "Regenerable cache or notebook checkpoint.",
+      "regular_files_removed": 5,
+      "regular_file_bytes_removed": 73194
+    },
+    {
+      "path": ".DS_Store",
+      "reason": "Operating-system folder metadata.",
+      "regular_files_removed": 1,
+      "regular_file_bytes_removed": 14340
+    },
+    {
+      "path": "outputs/.DS_Store",
+      "reason": "Operating-system folder metadata.",
+      "regular_files_removed": 1,
+      "regular_file_bytes_removed": 8196
+    },
+    {
+      "path": "notebooks/.DS_Store",
+      "reason": "Operating-system folder metadata.",
+      "regular_files_removed": 1,
+      "regular_file_bytes_removed": 6148
+    }
+  ],
+  "validation": {
+    "queries_verified": 21858,
+    "candidate_width": 200,
+    "all_rankings_unchanged": true,
+    "validation_recall_at_10": 0.7055,
+    "new_submission_files_created": 0,
+    "protected_files_unchanged": 93,
+    "required_current_artifacts_present": 42,
+    "notebooks_syntax_checked": 7,
+    "report_source_bundle_matches_local_files": true,
+    "report_evidence_regenerated_without_changes": true
+  },
+  "best_submission_sha256": "910fffc158a346302ed11aea89e7cf604fdec261ec0bbb7c681d6dcc8885487e",
+  "fresh_submission_sha256": "37ab2f8f668dd6b01546b4743acbc91d91d9d042aef0cb1f3fd2e3c2cffa7c48",
+  "intentional_notebook_storage_changes": {
+    "notebooks/05_self_training.ipynb": {
+      "before_sha256": "0fd1b83b7351f88d179952b4a16e748211197167857f15348e68b2a9a75f89c7",
+      "after_sha256": "6b75671bfaf4415105be0d87f7b5aea3752178be87d7da612d8065f5af206cf1"
+    },
+    "notebooks/06_final_pipeline.ipynb": {
+      "before_sha256": "3173082bc9b27a130f2f8ced4e739949223a0c2aefcf99dfa79a2fe72af2a3da",
+      "after_sha256": "ff705742867f60fe094a613fb5f2d999353b68cf12655558485a1a16f88a94ed"
+    }
+  }
+}

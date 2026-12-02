@@ -1,0 +1,19 @@
+{
+  "pages": 7,
+  "author": "Student ID 2024320312",
+  "best_kaggle_recall_at_10": 0.72303,
+  "fresh_kaggle_recall_at_10": 0.72222,
+  "critical_layout_or_reference_warnings": [],
+  "final_submission_unchanged_sha256": "37ab2f8f668dd6b01546b4743acbc91d91d9d042aef0cb1f3fd2e3c2cffa7c48",
+  "pdf_sha256": "5002d9e6f325cde815bf2bdf1b8eec2b5c3385b88797eef3362c9d431bdcc457",
+  "compile": "Tectonic 0.17.0; acmart 1.83",
+  "competition_ablation_recomputed_matches_saved": true,
+  "fresh_standalone_ltr_recall_at_10": 0.65,
+  "fresh_ltr_plus_cross_encoder_recall_at_10": 0.6565,
+  "standalone_ltr_kaggle_public": null,
+  "case_clues_generated_locally": true,
+  "raw_reviews_or_clue_text_sent_to_external_llm": false,
+  "visual_review": "All seven pages checked; case-bearing pages reviewed with text masked and bounding boxes validated.",
+  "standalone_source_zip_compiles": true,
+  "standalone_source_zip_pages": 7
+}
